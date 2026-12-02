@@ -56,6 +56,8 @@ Deno.serve(async (req) => {
     return Response.json(result);
   } catch (error) {
     console.error(error);
-    return new Response("Dispatch failed", { status: 500 });
+    const message =
+      error instanceof Error ? error.message : JSON.stringify(error);
+    return new Response(`Dispatch failed: ${message}`, { status: 500 });
   }
 });
