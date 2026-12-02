@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(17);
 
 create function pg_temp.book(
   p_start timestamptz,
@@ -29,6 +29,13 @@ select is(
 select is(
   (select ends_at from public.appointments where starts_at = '2026-12-08 09:00-03'),
   '2026-12-08 10:00-03'::timestamptz, 'calcula el fin con la duración del tratamiento'
+);
+
+select is(
+  (select count(*) from public.notification_outbox o
+   join public.appointments a on a.id = o.appointment_id
+   where a.starts_at = '2026-12-08 09:00-03' and o.kind = 'new_booking'),
+  1::bigint, 'avisa a Andrea de la nueva reserva'
 );
 
 select pg_temp.book('2026-12-09 09:00-03', '+5492914000002', '10.0.0.1', 'dermaplaning', true);
