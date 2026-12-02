@@ -5,7 +5,8 @@
   "scripts": {
     "test": "supabase test db",
     "db:start": "supabase start",
-    "db:reset": "supabase db reset"
+    "db:reset": "supabase db reset",
+    "test:functions": "deno test --config supabase/functions/dispatch/deno.json supabase/functions/dispatch"
   },
   "repository": {
     "type": "git",

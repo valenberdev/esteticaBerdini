@@ -501,6 +501,12 @@
       "verify_jwt": false,
       "import_map": "./functions/push-spike/deno.json",
       "entrypoint": "./functions/push-spike/index.ts"
+    },
+    "dispatch": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/dispatch/deno.json",
+      "entrypoint": "./functions/dispatch/index.ts"
     }
   }
 }
