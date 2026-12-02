@@ -42,9 +42,9 @@ select is(public.is_within_business_hours('2026-12-08 12:00-03', '2026-12-08 13:
 select is(public.is_within_business_hours('2026-12-11 09:00-03', '2026-12-11 10:00-03'), false, 'viernes cerrado');
 
 set local role anon;
-select throws_ok(
-  $$select public.is_within_business_hours(now(), now() + interval '1 hour')$$,
-  '42501', null, 'las clientas no usan funciones del panel'
+select is(
+  has_function_privilege('anon', 'public.is_within_business_hours(timestamptz, timestamptz)', 'execute'),
+  false, 'las clientas no usan funciones del panel'
 );
 select is(public.ping(), 9, 'ping responde para el keep-alive');
 
