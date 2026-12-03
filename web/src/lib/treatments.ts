@@ -23,3 +23,5 @@ export const formatPrice = (amount: number): string =>
     currency: "ARS",
     maximumFractionDigits: 0,
   }).format(amount);
+
+export const LAMINADO_SLUG = "laminado-cejas";

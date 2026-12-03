@@ -2,10 +2,10 @@ import {
   bookingDuration,
   formatDuration,
   formatPrice,
+  LAMINADO_SLUG,
 } from "../lib/treatments";
 import type { Treatment } from "../types";
 
-const LAMINADO_SLUG = "laminado-cejas";
 
 type Selection = { treatmentId: number | null; withLaminado: boolean };
 
