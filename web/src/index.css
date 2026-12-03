@@ -160,3 +160,15 @@ fieldset.options legend {
   color: var(--color-muted);
   font-size: 0.9rem;
 }
+
+.button-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

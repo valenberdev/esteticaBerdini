@@ -91,3 +91,46 @@ export const createBooking = async (
   const row = (data as { appointment_id: string; manage_token: string }[])[0];
   return { appointmentId: row.appointment_id, manageToken: row.manage_token };
 };
+
+export type BookingView = {
+  firstName: string;
+  treatmentName: string;
+  includesLaminado: boolean;
+  startsAt: string;
+  endsAt: string;
+  status: "confirmed" | "cancelled";
+  canCancel: boolean;
+};
+
+type BookingRow = {
+  first_name: string;
+  treatment_name: string;
+  includes_laminado: boolean;
+  starts_at: string;
+  ends_at: string;
+  status: "confirmed" | "cancelled";
+  can_cancel: boolean;
+};
+
+export const getBooking = async (
+  token: string,
+): Promise<BookingView | null> => {
+  const { data, error } = await supabase.rpc("get_booking", { p_token: token });
+  if (error) throw error;
+  const row = (data as BookingRow[])[0];
+  if (!row) return null;
+  return {
+    firstName: row.first_name,
+    treatmentName: row.treatment_name,
+    includesLaminado: row.includes_laminado,
+    startsAt: row.starts_at,
+    endsAt: row.ends_at,
+    status: row.status,
+    canCancel: row.can_cancel,
+  };
+};
+
+export const cancelBooking = async (token: string): Promise<void> => {
+  const { error } = await supabase.rpc("cancel_booking", { p_token: token });
+  if (error) throw error;
+};
