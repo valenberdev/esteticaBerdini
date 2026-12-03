@@ -389,3 +389,10 @@ fieldset.options legend {
   background: #fff4d6;
   color: #7a5b00;
 }
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}

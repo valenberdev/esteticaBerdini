@@ -7,6 +7,8 @@ import NotFoundPage from "./NotFoundPage";
 import BookingPage from "./public/BookingPage";
 import HomePage from "./public/HomePage";
 import ManageBookingPage from "./public/ManageBookingPage";
+import AppointmentDetailPage from "./admin/AppointmentDetailPage";
+import NewAppointmentPage from "./admin/NewAppointmentPage";
 
 export default function App() {
   return (
@@ -18,6 +20,8 @@ export default function App() {
       <Route path="/admin" element={<RequireAuth />}>
         <Route element={<AdminLayout />}>
           <Route index element={<AgendaPage />} />
+          <Route path="turno/nuevo" element={<NewAppointmentPage />} />
+          <Route path="turno/:id" element={<AppointmentDetailPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
