@@ -43,7 +43,7 @@ describe("AgendaPage", () => {
     vi.clearAllMocks();
   });
 
-  it("arranca en el día de hoy y cambia a semana y mes", async () => {
+  it("arranca en la semana actual y cambia a día y mes", async () => {
     render(
       <MemoryRouter>
         <AgendaPage />
@@ -51,20 +51,20 @@ describe("AgendaPage", () => {
     );
 
     expect(
-      await screen.findByRole("heading", { name: "martes 8/12" }),
-    ).toBeInTheDocument();
-    expect(api.listAppointments).toHaveBeenCalledWith(
-      "2026-12-08T03:00:00.000Z",
-      "2026-12-09T03:00:00.000Z",
-    );
-
-    fireEvent.click(screen.getByRole("button", { name: "Semana" }));
-    expect(
       await screen.findByRole("heading", { name: "Semana del lunes 7/12" }),
     ).toBeInTheDocument();
-    expect(api.listAppointments).toHaveBeenLastCalledWith(
+    expect(api.listAppointments).toHaveBeenCalledWith(
       "2026-12-07T03:00:00.000Z",
       "2026-12-14T03:00:00.000Z",
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Día" }));
+    expect(
+      await screen.findByRole("heading", { name: "martes 8/12" }),
+    ).toBeInTheDocument();
+    expect(api.listAppointments).toHaveBeenLastCalledWith(
+      "2026-12-08T03:00:00.000Z",
+      "2026-12-09T03:00:00.000Z",
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Mes" }));
@@ -73,7 +73,7 @@ describe("AgendaPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("navega al día siguiente", async () => {
+  it("navega a la semana siguiente", async () => {
     render(
       <MemoryRouter>
         <AgendaPage />
@@ -81,7 +81,7 @@ describe("AgendaPage", () => {
     );
     fireEvent.click(await screen.findByRole("button", { name: "Siguiente" }));
     expect(
-      await screen.findByRole("heading", { name: "miércoles 9/12" }),
+      await screen.findByRole("heading", { name: "Semana del lunes 14/12" }),
     ).toBeInTheDocument();
   });
 });

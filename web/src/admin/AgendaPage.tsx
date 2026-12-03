@@ -42,7 +42,7 @@ const monthTitle = (date: string): string =>
   }).format(new Date(`${date.slice(0, 7)}-01T00:00:00Z`));
 
 export default function AgendaPage() {
-  const [view, setView] = useState<View>("dia");
+  const [view, setView] = useState<View>("semana");
   const [date, setDate] = useState(todayAr());
   const [openWeekdays, setOpenWeekdays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [items, setItems] = useState<AgendaItem[]>([]);
