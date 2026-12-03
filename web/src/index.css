@@ -403,3 +403,16 @@ fieldset.options legend {
   color: var(--color-text);
   text-decoration: none;
 }
+
+.block-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text);
+}
+
+.block-actions {
+  display: flex;
+  gap: 8px;
+}
