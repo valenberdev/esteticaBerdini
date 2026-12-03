@@ -8,6 +8,8 @@ import {
   todayAr,
   bookableDays,
   startOfDayIso,
+  endsAtFrom,
+  localToIso,
 } from "../../src/lib/dates";
 
 describe("dates", () => {
@@ -65,5 +67,17 @@ describe("bookableDays", () => {
 describe("startOfDayIso", () => {
   it("devuelve la medianoche argentina en UTC", () => {
     expect(startOfDayIso("2026-12-08")).toBe("2026-12-08T03:00:00.000Z");
+  });
+});
+
+describe("localToIso / endsAtFrom", () => {
+  it("convierte fecha y hora argentinas a ISO", () => {
+    expect(localToIso("2026-12-08", "09:00")).toBe("2026-12-08T12:00:00.000Z");
+  });
+
+  it("suma minutos para calcular el fin", () => {
+    expect(endsAtFrom("2026-12-08T12:00:00.000Z", 90)).toBe(
+      "2026-12-08T13:30:00.000Z",
+    );
   });
 });

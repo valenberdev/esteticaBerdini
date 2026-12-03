@@ -62,3 +62,9 @@ export const bookableDays = (
 
 export const startOfDayIso = (date: string): string =>
   new Date(`${date}T00:00:00-03:00`).toISOString();
+
+export const localToIso = (date: string, time: string): string =>
+  new Date(`${date}T${time}:00-03:00`).toISOString();
+
+export const endsAtFrom = (startsAt: string, minutes: number): string =>
+  new Date(Date.parse(startsAt) + minutes * 60_000).toISOString();

@@ -1,5 +1,12 @@
 import { supabase } from "../lib/supabase";
-import type { Appointment, Block, WeeklyHour } from "../types";
+import type {
+  Appointment,
+  Block,
+  WeeklyHour,
+  Settings,
+  Treatment,
+} from "../types";
+import { endsAtFrom } from "../lib/dates";
 
 export type NotificationStatus = {
   subscriptions: number;
@@ -141,4 +148,122 @@ export const listWeeklyHours = async (): Promise<WeeklyHour[]> => {
     startTime: h.start_time,
     endTime: h.end_time,
   }));
+};
+
+export type AdminAppointmentInput = {
+  firstName: string;
+  lastName: string;
+  phoneE164: string | null;
+  treatmentId: number;
+  includesLaminado: boolean;
+  startsAt: string;
+  durationMin: number;
+  bufferMin: number;
+};
+
+const agendaSelect = "*, treatments(name)";
+
+export const listTreatments = async (): Promise<Treatment[]> => {
+  const { data, error } = await supabase
+    .from("treatments")
+    .select("id, slug, name, description, duration_min, price_ars")
+    .eq("active", true)
+    .order("sort_order");
+  if (error) throw error;
+  return data.map((t) => ({
+    id: t.id,
+    slug: t.slug,
+    name: t.name,
+    description: t.description,
+    durationMin: t.duration_min,
+    priceArs: t.price_ars,
+  }));
+};
+
+export const getSettings = async (): Promise<Settings> => {
+  const { data, error } = await supabase.from("settings").select("*").single();
+  if (error) throw error;
+  return {
+    comboDurationMin: data.combo_duration_min,
+    bufferMin: data.buffer_min,
+    slotStepMin: data.slot_step_min,
+    maxActivePerPhone: data.max_active_per_phone,
+    cancelLimitHours: data.cancel_limit_hours,
+    minDaysAhead: data.min_days_ahead,
+    bookingHorizonDays: data.booking_horizon_days,
+    reminderHoursBefore: data.reminder_hours_before,
+    showPrices: data.show_prices,
+  };
+};
+
+export const getAppointment = async (
+  id: string,
+): Promise<AgendaItem | null> => {
+  const { data, error } = await supabase
+    .from("appointments")
+    .select(agendaSelect)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  return data ? toAgendaItem(data as AppointmentRow) : null;
+};
+
+export const createAppointment = async (
+  input: AdminAppointmentInput,
+): Promise<AgendaItem> => {
+  const { data, error } = await supabase
+    .from("appointments")
+    .insert({
+      first_name: input.firstName,
+      last_name: input.lastName,
+      phone_e164: input.phoneE164,
+      treatment_id: input.treatmentId,
+      includes_laminado: input.includesLaminado,
+      starts_at: input.startsAt,
+      ends_at: endsAtFrom(input.startsAt, input.durationMin),
+      buffer_min: input.bufferMin,
+      created_by: "admin",
+    })
+    .select(agendaSelect)
+    .single();
+  if (error) throw error;
+  return toAgendaItem(data as AppointmentRow);
+};
+
+export const updateAppointment = async (
+  id: string,
+  startsAt: string,
+  durationMin: number,
+): Promise<AgendaItem> => {
+  const { data, error } = await supabase
+    .from("appointments")
+    .update({ starts_at: startsAt, ends_at: endsAtFrom(startsAt, durationMin) })
+    .eq("id", id)
+    .select(agendaSelect)
+    .single();
+  if (error) throw error;
+  return toAgendaItem(data as AppointmentRow);
+};
+
+export const cancelAppointment = async (id: string): Promise<AgendaItem> => {
+  const { data, error } = await supabase
+    .from("appointments")
+    .update({ status: "cancelled", cancelled_by: "admin" })
+    .eq("id", id)
+    .select(agendaSelect)
+    .single();
+  if (error) throw error;
+  return toAgendaItem(data as AppointmentRow);
+};
+
+export const isWithinBusinessHours = async (
+  startsAt: string,
+  endsAt: string,
+): Promise<boolean> => {
+  const { data, error } = await supabase.rpc("is_within_business_hours", {
+    p_starts: startsAt,
+    p_ends: endsAt,
+  });
+  if (error) throw error;
+  return data as boolean;
 };
