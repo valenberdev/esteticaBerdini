@@ -45,3 +45,17 @@ export const isoWeekday = (date: string): number => {
   const day = new Date(`${date}T00:00:00Z`).getUTCDay();
   return day === 0 ? 7 : day;
 };
+
+export const bookableDays = (
+  today: string,
+  minDaysAhead: number,
+  horizonDays: number,
+  openWeekdays: number[],
+): string[] => {
+  const days: string[] = [];
+  for (let offset = minDaysAhead; offset <= horizonDays; offset++) {
+    const day = addDays(today, offset);
+    if (openWeekdays.includes(isoWeekday(day))) days.push(day);
+  }
+  return days;
+};

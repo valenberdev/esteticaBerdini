@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { bookingDuration, formatDuration, treatmentLabel } from "../../src/lib/treatments";
+import {
+  bookingDuration,
+  formatDuration,
+  treatmentLabel,
+  formatPrice,
+} from "../../src/lib/treatments";
 
 describe("treatments", () => {
   it.each([
@@ -21,5 +26,11 @@ describe("treatments", () => {
   it("usa la duración del combo cuando suma laminado", () => {
     expect(bookingDuration(90, true, 120)).toBe(120);
     expect(bookingDuration(90, false, 120)).toBe(90);
+  });
+});
+
+describe("formatPrice", () => {
+  it("formatea en pesos sin decimales", () => {
+    expect(formatPrice(15000)).toMatch(/\$\s?15\.000/);
   });
 });

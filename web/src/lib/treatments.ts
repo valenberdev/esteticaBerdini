@@ -16,3 +16,10 @@ export const bookingDuration = (
   withLaminado: boolean,
   comboDurationMin: number,
 ): number => (withLaminado ? comboDurationMin : durationMin);
+
+export const formatPrice = (amount: number): string =>
+  new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0,
+  }).format(amount);

@@ -6,6 +6,7 @@ import {
   formatTurno,
   isoWeekday,
   todayAr,
+  bookableDays,
 } from "../../src/lib/dates";
 
 describe("dates", () => {
@@ -42,5 +43,20 @@ describe("dates", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-08T01:30:00Z"));
     expect(todayAr()).toBe("2026-12-07");
+  });
+});
+
+describe("bookableDays", () => {
+  it("empieza mañana, salta los días cerrados y respeta el horizonte", () => {
+    const days = bookableDays("2026-12-07", 1, 60, [1, 2, 3, 4]);
+    expect(days[0]).toBe("2026-12-08");
+    expect(days).not.toContain("2026-12-11");
+    expect(days.at(-1)).toBe("2027-02-04");
+  });
+
+  it("si hoy es jueves, el primer día es el lunes", () => {
+    expect(bookableDays("2026-12-10", 1, 60, [1, 2, 3, 4])[0]).toBe(
+      "2026-12-14",
+    );
   });
 });
