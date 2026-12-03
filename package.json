@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "PWA de reservas de turnos con panel de administración, notificaciones push y avisos por WhatsApp.",
   "scripts": {
-    "test": "supabase test db",
+    "test": "supabase db reset && supabase test db",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "test:functions": "deno test --config supabase/functions/dispatch/deno.json supabase/functions/dispatch"
