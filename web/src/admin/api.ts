@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase";
+import type { Appointment, Block, WeeklyHour } from "../types";
 
 export type NotificationStatus = {
   subscriptions: number;
@@ -54,4 +55,90 @@ export const getNotificationStatus = async (): Promise<NotificationStatus> => {
         }
       : null,
   };
+};
+
+export type AgendaItem = Appointment & { treatmentName: string };
+
+type AppointmentRow = {
+  id: string;
+  first_name: string;
+  last_name: string;
+  phone_e164: string | null;
+  treatment_id: number;
+  includes_laminado: boolean;
+  starts_at: string;
+  ends_at: string;
+  buffer_min: number;
+  status: Appointment["status"];
+  created_by: Appointment["createdBy"];
+  cancelled_by: Appointment["cancelledBy"];
+  manage_token: string;
+  reminder_sent_at: string | null;
+  treatments: { name: string } | null;
+};
+
+export const toAgendaItem = (row: AppointmentRow): AgendaItem => ({
+  id: row.id,
+  firstName: row.first_name,
+  lastName: row.last_name,
+  phoneE164: row.phone_e164,
+  treatmentId: row.treatment_id,
+  includesLaminado: row.includes_laminado,
+  startsAt: row.starts_at,
+  endsAt: row.ends_at,
+  bufferMin: row.buffer_min,
+  status: row.status,
+  createdBy: row.created_by,
+  cancelledBy: row.cancelled_by,
+  manageToken: row.manage_token,
+  reminderSentAt: row.reminder_sent_at,
+  treatmentName: row.treatments?.name ?? "",
+});
+
+export const listAppointments = async (
+  fromIso: string,
+  toIso: string,
+): Promise<AgendaItem[]> => {
+  const { data, error } = await supabase
+    .from("appointments")
+    .select("*, treatments(name)")
+    .eq("status", "confirmed")
+    .gte("starts_at", fromIso)
+    .lt("starts_at", toIso)
+    .order("starts_at");
+  if (error) throw error;
+  return (data as AppointmentRow[]).map(toAgendaItem);
+};
+
+export const listBlocks = async (
+  fromIso: string,
+  toIso: string,
+): Promise<Block[]> => {
+  const { data, error } = await supabase
+    .from("blocks")
+    .select("id, starts_at, ends_at, reason")
+    .lt("starts_at", toIso)
+    .gt("ends_at", fromIso)
+    .order("starts_at");
+  if (error) throw error;
+  return data.map((b) => ({
+    id: b.id,
+    startsAt: b.starts_at,
+    endsAt: b.ends_at,
+    reason: b.reason,
+  }));
+};
+
+export const listWeeklyHours = async (): Promise<WeeklyHour[]> => {
+  const { data, error } = await supabase
+    .from("weekly_hours")
+    .select("weekday, start_time, end_time")
+    .order("weekday")
+    .order("start_time");
+  if (error) throw error;
+  return data.map((h) => ({
+    weekday: h.weekday,
+    startTime: h.start_time,
+    endTime: h.end_time,
+  }));
 };

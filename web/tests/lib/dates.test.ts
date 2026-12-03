@@ -7,6 +7,7 @@ import {
   isoWeekday,
   todayAr,
   bookableDays,
+  startOfDayIso,
 } from "../../src/lib/dates";
 
 describe("dates", () => {
@@ -58,5 +59,11 @@ describe("bookableDays", () => {
     expect(bookableDays("2026-12-10", 1, 60, [1, 2, 3, 4])[0]).toBe(
       "2026-12-14",
     );
+  });
+});
+
+describe("startOfDayIso", () => {
+  it("devuelve la medianoche argentina en UTC", () => {
+    expect(startOfDayIso("2026-12-08")).toBe("2026-12-08T03:00:00.000Z");
   });
 });

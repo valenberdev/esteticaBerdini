@@ -59,3 +59,6 @@ export const bookableDays = (
   }
   return days;
 };
+
+export const startOfDayIso = (date: string): string =>
+  new Date(`${date}T00:00:00-03:00`).toISOString();
