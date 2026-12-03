@@ -1,0 +1,46 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  addDays,
+  formatDay,
+  formatTime,
+  formatTurno,
+  isoWeekday,
+  todayAr,
+} from "./dates";
+
+describe("dates", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("formatea la hora en Argentina", () => {
+    expect(formatTime("2026-12-08T12:00:00Z")).toBe("09:00");
+  });
+
+  it("formatea el día", () => {
+    expect(formatDay("2026-12-08")).toBe("martes 8/12");
+  });
+
+  it("formatea un turno", () => {
+    expect(formatTurno("2026-12-08T12:00:00Z")).toBe("martes 8/12, 09:00");
+  });
+
+  it("usa el día argentino aunque en UTC ya sea el siguiente", () => {
+    expect(formatTurno("2026-12-09T01:30:00Z")).toBe("martes 8/12, 22:30");
+  });
+
+  it("suma días cruzando el año", () => {
+    expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
+  });
+
+  it("calcula el día de la semana ISO", () => {
+    expect(isoWeekday("2026-12-07")).toBe(1);
+    expect(isoWeekday("2026-12-13")).toBe(7);
+  });
+
+  it("devuelve la fecha de hoy en Argentina", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-08T01:30:00Z"));
+    expect(todayAr()).toBe("2026-12-07");
+  });
+});
