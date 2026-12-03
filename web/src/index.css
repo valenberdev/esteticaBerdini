@@ -337,3 +337,40 @@ fieldset.options legend {
 .fab {
   margin: 16px 0;
 }
+
+.whatsapp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  margin: 16px 0;
+  border-radius: var(--radius);
+  background: #efeae2;
+}
+
+.whatsapp h2 {
+  margin: 0;
+}
+
+.whatsapp-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.whatsapp-bubble {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px 12px 4px 12px;
+  background: #d9fdd3;
+  color: #111b21;
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.whatsapp-send {
+  background: #25d366;
+  color: #ffffff;
+}
