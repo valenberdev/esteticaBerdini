@@ -323,3 +323,78 @@ export const deleteBlock = async (id: number): Promise<void> => {
   const { error } = await supabase.from("blocks").delete().eq("id", id);
   if (error) throw error;
 };
+
+export type AdminTreatment = Treatment & { active: boolean };
+
+export type TreatmentPatch = {
+  durationMin?: number;
+  priceArs?: number | null;
+  active?: boolean;
+};
+
+const settingsColumns: Record<keyof Settings, string> = {
+  comboDurationMin: "combo_duration_min",
+  bufferMin: "buffer_min",
+  slotStepMin: "slot_step_min",
+  maxActivePerPhone: "max_active_per_phone",
+  cancelLimitHours: "cancel_limit_hours",
+  minDaysAhead: "min_days_ahead",
+  bookingHorizonDays: "booking_horizon_days",
+  reminderHoursBefore: "reminder_hours_before",
+  showPrices: "show_prices",
+};
+
+export const listAllTreatments = async (): Promise<AdminTreatment[]> => {
+  const { data, error } = await supabase
+    .from("treatments")
+    .select("id, slug, name, description, duration_min, price_ars, active")
+    .order("sort_order");
+  if (error) throw error;
+  return data.map((t) => ({
+    id: t.id,
+    slug: t.slug,
+    name: t.name,
+    description: t.description,
+    durationMin: t.duration_min,
+    priceArs: t.price_ars,
+    active: t.active,
+  }));
+};
+
+export const updateTreatment = async (
+  id: number,
+  patch: TreatmentPatch,
+): Promise<void> => {
+  const row: Record<string, unknown> = {};
+  if (patch.durationMin !== undefined) row.duration_min = patch.durationMin;
+  if (patch.priceArs !== undefined) row.price_ars = patch.priceArs;
+  if (patch.active !== undefined) row.active = patch.active;
+  const { error } = await supabase.from("treatments").update(row).eq("id", id);
+  if (error) throw error;
+};
+
+export const updateSettings = async (
+  patch: Partial<Settings>,
+): Promise<void> => {
+  const row = Object.fromEntries(
+    Object.entries(patch).map(([key, value]) => [
+      settingsColumns[key as keyof Settings],
+      value,
+    ]),
+  );
+  const { error } = await supabase.from("settings").update(row).eq("id", true);
+  if (error) throw error;
+};
+
+export const replaceWeeklyHours = async (
+  hours: WeeklyHour[],
+): Promise<void> => {
+  const { error } = await supabase.rpc("replace_weekly_hours", {
+    p_hours: hours.map((h) => ({
+      weekday: h.weekday,
+      start_time: h.startTime,
+      end_time: h.endTime,
+    })),
+  });
+  if (error) throw error;
+};
