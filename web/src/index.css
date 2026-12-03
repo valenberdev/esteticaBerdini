@@ -206,3 +206,14 @@ fieldset.options legend {
   font-size: 1rem;
   cursor: pointer;
 }
+
+.card {
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.card h2 {
+  margin-top: 0;
+}
