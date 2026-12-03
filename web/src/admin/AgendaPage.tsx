@@ -25,6 +25,7 @@ import DayView from "./DayView";
 import MonthView from "./MonthView";
 import NotificationsCard from "./NotificationsCard";
 import WeekView from "./WeekView";
+import { formatMonth, shiftMonth } from "../lib/calendar";
 
 const views: { id: AgendaView; label: string }[] = [
   { id: "dia", label: "Día" },
@@ -36,19 +37,6 @@ const isView = (value: string | null): value is AgendaView =>
   views.some((v) => v.id === value);
 const isDate = (value: string | null): value is string =>
   value !== null && /^\d{4}-\d{2}-\d{2}$/.test(value);
-
-const shiftMonth = (date: string, delta: number): string => {
-  const [year, month] = date.split("-").map(Number);
-  const total = year * 12 + (month - 1) + delta;
-  return `${Math.floor(total / 12)}-${String((total % 12) + 1).padStart(2, "0")}-01`;
-};
-
-const monthTitle = (date: string): string =>
-  new Intl.DateTimeFormat("es-AR", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${date.slice(0, 7)}-01T00:00:00Z`));
 
 export default function AgendaPage() {
   const [params, setParams] = useSearchParams();
@@ -118,7 +106,7 @@ export default function AgendaPage() {
         ? addDays(date, delta)
         : view === "semana"
           ? addDays(date, 7 * delta)
-          : shiftMonth(date, delta),
+          : `${shiftMonth(date.slice(0, 7), delta)}-01`,
     );
 
   const openDay = (day: string) => go("dia", day);
@@ -132,7 +120,7 @@ export default function AgendaPage() {
       ? formatDay(date)
       : view === "semana"
         ? `Semana del ${formatDay(monday)}`
-        : monthTitle(date);
+        : formatMonth(date.slice(0, 7));
 
   return (
     <>

@@ -416,3 +416,66 @@ fieldset.options legend {
   display: flex;
   gap: 8px;
 }
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calendar-nav .link-button {
+  font-size: 2rem;
+  padding: 0 12px;
+}
+
+.calendar-nav .link-button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.calendar-title {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 24px;
+}
+
+.calendar th {
+  color: var(--color-muted);
+  font-weight: 400;
+  padding: 4px 0;
+}
+
+.calendar td {
+  padding: 2px;
+}
+
+.calendar-day {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.calendar-day:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-muted);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.calendar-day[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: #ffffff;
+}
