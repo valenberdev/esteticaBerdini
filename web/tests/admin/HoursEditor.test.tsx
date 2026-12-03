@@ -71,4 +71,10 @@ describe("HoursEditor", () => {
       expect(api.replaceWeeklyHours).toHaveBeenCalledWith([]),
     );
   });
+
+  it("muestra un resumen plegado de cada día", () => {
+    render(<HoursEditor hours={hours} onSaved={() => {}} />);
+    expect(screen.getByText("09:00–12:30")).toBeInTheDocument();
+    expect(screen.getAllByText("Cerrado").length).toBeGreaterThan(0);
+  });
 });

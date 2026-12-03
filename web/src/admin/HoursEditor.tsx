@@ -108,68 +108,80 @@ export default function HoursEditor({
       {dayNames.map((name, index) => {
         const weekday = index + 1;
         const ranges = schedule[weekday];
+        const summary =
+          ranges.length === 0
+            ? "Cerrado"
+            : [...ranges]
+                .sort((a, b) => a.start.localeCompare(b.start))
+                .map((r) => `${r.start}–${r.end}`)
+                .join(", ");
         return (
-          <fieldset key={weekday} className="hours-day" aria-label={name}>
-            <legend>{name}</legend>
-            {ranges.length === 0 && <p className="note">Cerrado</p>}
-            {ranges.map((range, i) => (
-              <div key={i} className="hours-range">
-                <label>
-                  Desde
-                  <input
-                    type="time"
-                    step={300}
-                    value={range.start}
-                    onChange={(e) =>
+          <details key={weekday} className="collapsible">
+            <summary>
+              <span className="collapsible-title">{name}</span>
+              <span className="collapsible-meta">{summary}</span>
+            </summary>
+            <fieldset className="hours-day" aria-label={name}>
+              {ranges.length === 0 && <p className="note">Cerrado</p>}
+              {ranges.map((range, i) => (
+                <div key={i} className="hours-range">
+                  <label>
+                    Desde
+                    <input
+                      type="time"
+                      step={300}
+                      value={range.start}
+                      onChange={(e) =>
+                        update(
+                          weekday,
+                          ranges.map((r, j) =>
+                            j === i ? { ...r, start: e.target.value } : r,
+                          ),
+                        )
+                      }
+                    />
+                  </label>
+                  <label>
+                    Hasta
+                    <input
+                      type="time"
+                      step={300}
+                      value={range.end}
+                      onChange={(e) =>
+                        update(
+                          weekday,
+                          ranges.map((r, j) =>
+                            j === i ? { ...r, end: e.target.value } : r,
+                          ),
+                        )
+                      }
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="link-button"
+                    onClick={() =>
                       update(
                         weekday,
-                        ranges.map((r, j) =>
-                          j === i ? { ...r, start: e.target.value } : r,
-                        ),
+                        ranges.filter((_, j) => j !== i),
                       )
                     }
-                  />
-                </label>
-                <label>
-                  Hasta
-                  <input
-                    type="time"
-                    step={300}
-                    value={range.end}
-                    onChange={(e) =>
-                      update(
-                        weekday,
-                        ranges.map((r, j) =>
-                          j === i ? { ...r, end: e.target.value } : r,
-                        ),
-                      )
-                    }
-                  />
-                </label>
-                <button
-                  type="button"
-                  className="link-button"
-                  onClick={() =>
-                    update(
-                      weekday,
-                      ranges.filter((_, j) => j !== i),
-                    )
-                  }
-                >
-                  Quitar
-                </button>
-              </div>
-            ))}
-            <button
-              type="button"
-              className="link-button"
-              onClick={() =>
-                update(weekday, [...ranges, { start: "09:00", end: "12:00" }])
-              }
-            >
-              Agregar franja
-            </button>
-          </fieldset>
+                  >
+                    Quitar
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="link-button"
+                onClick={() =>
+                  update(weekday, [...ranges, { start: "09:00", end: "12:00" }])
+                }
+              >
+                Agregar franja
+              </button>
+            </fieldset>
+          </details>
         );
       })}
       {message && (

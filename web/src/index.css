@@ -540,3 +540,49 @@ fieldset.options legend {
   border-radius: var(--radius);
   font-size: 1rem;
 }
+
+.collapsible {
+  border-top: 1px solid var(--color-primary-soft);
+}
+
+.collapsible summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.collapsible summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible summary::after {
+  content: "›";
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  transition: transform 0.15s ease;
+}
+
+.collapsible[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.collapsible-title {
+  font-weight: 700;
+}
+
+.collapsible-meta {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.collapsible .treatment-row,
+.collapsible .hours-day {
+  border-top: none;
+  padding-top: 0;
+}

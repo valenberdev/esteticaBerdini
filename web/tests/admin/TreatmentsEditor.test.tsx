@@ -62,4 +62,15 @@ describe("TreatmentsEditor", () => {
     render(<TreatmentsEditor treatments={treatments} onChanged={() => {}} />);
     expect(row().getByRole("button", { name: "Guardar" })).toBeDisabled();
   });
+
+  it("muestra un resumen plegado del tratamiento", () => {
+    render(
+      <TreatmentsEditor
+        treatments={[{ ...treatments[0], active: false }]}
+        onChanged={() => {}}
+      />,
+    );
+    expect(screen.getByText("Extensiones de pestañas")).toBeInTheDocument();
+    expect(screen.getByText("1 h 30 · No disponible")).toBeInTheDocument();
+  });
 });

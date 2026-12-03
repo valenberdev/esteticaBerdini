@@ -4,6 +4,7 @@ import {
   type TreatmentPatch,
   updateTreatment,
 } from "./api";
+import { formatDuration } from "../lib/treatments";
 
 function TreatmentRow({
   treatment,
@@ -56,52 +57,64 @@ function TreatmentRow({
     }
   };
 
+  const summary = [
+    formatDuration(treatment.durationMin),
+    !treatment.active && "No disponible",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
-    <fieldset className="treatment-row" aria-label={treatment.name}>
-      <legend>{treatment.name}</legend>
-      <label>
-        Duración (minutos)
-        <input
-          type="number"
-          inputMode="numeric"
-          min={5}
-          step={5}
-          value={duration}
-          onChange={(e) => setDuration(e.target.value)}
-        />
-      </label>
-      <label>
-        Precio (opcional)
-        <input
-          type="number"
-          inputMode="numeric"
-          min={0}
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-        />
-      </label>
-      <label className="option">
-        <input
-          type="checkbox"
-          checked={active}
-          onChange={(e) => setActive(e.target.checked)}
-        />
-        <span>Disponible para reservar</span>
-      </label>
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
-      <button
-        className="button button-secondary"
-        type="button"
-        onClick={save}
-        disabled={!dirty || saving}
-      >
-        {saving ? "Guardando…" : "Guardar"}
-      </button>
-    </fieldset>
+    <details className="collapsible">
+      <summary>
+        <span className="collapsible-title">{treatment.name}</span>
+        <span className="collapsible-meta">{summary}</span>
+      </summary>
+      <fieldset className="treatment-row" aria-label={treatment.name}>
+        <label>
+          Duración (minutos)
+          <input
+            type="number"
+            inputMode="numeric"
+            min={5}
+            step={5}
+            value={duration}
+            onChange={(e) => setDuration(e.target.value)}
+          />
+        </label>
+        <label>
+          Precio (opcional)
+          <input
+            type="number"
+            inputMode="numeric"
+            min={0}
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+          />
+        </label>
+        <label className="option">
+          <input
+            type="checkbox"
+            checked={active}
+            onChange={(e) => setActive(e.target.checked)}
+          />
+          <span>Disponible para reservar</span>
+        </label>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        <button
+          className="button button-secondary"
+          type="button"
+          onClick={save}
+          disabled={!dirty || saving}
+        >
+          {saving ? "Guardando…" : "Guardar"}
+        </button>
+      </fieldset>
+    </details>
   );
 }
 
