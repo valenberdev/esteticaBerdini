@@ -507,3 +507,36 @@ fieldset.options legend {
   border-radius: var(--radius);
   font-size: 1rem;
 }
+
+.hours-day {
+  margin: 0;
+  padding: 12px 0;
+  border: none;
+  border-top: 1px solid var(--color-primary-soft);
+}
+
+.hours-day legend {
+  font-weight: 700;
+  padding: 12px 0 0;
+}
+
+.hours-range {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hours-range label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.hours-range input {
+  padding: 10px;
+  border: 1px solid var(--color-primary-soft);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}

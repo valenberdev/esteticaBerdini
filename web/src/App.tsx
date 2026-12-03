@@ -10,6 +10,7 @@ import ManageBookingPage from "./public/ManageBookingPage";
 import AppointmentDetailPage from "./admin/AppointmentDetailPage";
 import NewAppointmentPage from "./admin/NewAppointmentPage";
 import BlocksPage from "./admin/BlocksPage";
+import SettingsPage from "./admin/SettingsPage";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="turno/nuevo" element={<NewAppointmentPage />} />
           <Route path="turno/:id" element={<AppointmentDetailPage />} />
           <Route path="bloqueos" element={<BlocksPage />} />
+          <Route path="configuracion" element={<SettingsPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
