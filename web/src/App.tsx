@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router";
-import AdminHomePage from "./admin/AdminHomePage";
+import AgendaPage from "./admin/AgendaPage";
 import AdminLayout from "./admin/AdminLayout";
 import LoginPage from "./admin/LoginPage";
 import RequireAuth from "./admin/RequireAuth";
@@ -17,7 +17,7 @@ export default function App() {
       <Route path="/admin/login" element={<LoginPage />} />
       <Route path="/admin" element={<RequireAuth />}>
         <Route element={<AdminLayout />}>
-          <Route index element={<AdminHomePage />} />
+          <Route index element={<AgendaPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

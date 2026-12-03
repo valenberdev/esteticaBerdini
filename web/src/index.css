@@ -217,3 +217,123 @@ fieldset.options legend {
 .card h2 {
   margin-top: 0;
 }
+
+.agenda-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.agenda-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.agenda-nav h1 {
+  font-size: 1.4rem;
+  text-transform: capitalize;
+}
+
+.agenda-nav .link-button {
+  font-size: 2rem;
+  padding: 0 12px;
+}
+
+.agenda-list,
+.week-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.agenda-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.agenda-time {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.agenda-item small {
+  color: var(--color-muted);
+}
+
+.agenda-block {
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  background: var(--color-primary-soft);
+  color: var(--color-muted);
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.week-day {
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.week-day .link-button {
+  font-weight: 700;
+  padding: 0;
+  text-transform: capitalize;
+}
+
+.month {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.month th {
+  color: var(--color-muted);
+  font-weight: 400;
+  padding: 4px 0;
+}
+
+.month-day {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-surface);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.month-day.outside {
+  opacity: 0.35;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.7rem;
+}
+
+.fab {
+  margin: 16px 0;
+}
