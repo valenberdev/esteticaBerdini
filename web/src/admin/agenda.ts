@@ -29,3 +29,37 @@ export const monthGrid = (year: number, month: number): string[][] => {
   } while (cursor.slice(0, 7) === first.slice(0, 7));
   return weeks;
 };
+
+export type AgendaView = "dia" | "semana" | "mes";
+
+const firstOpenDayOfMonth = (month: string, openWeekdays: number[]): string => {
+  const first = `${month}-01`;
+  for (let i = 0; i < 7; i++) {
+    const day = addDays(first, i);
+    if (openWeekdays.includes(isoWeekday(day))) return day;
+  }
+  return first;
+};
+
+export const focusDate = (
+  from: AgendaView,
+  to: AgendaView,
+  date: string,
+  today: string,
+  openWeekdays: number[],
+): string => {
+  if (from === "semana" && to === "dia") {
+    const week = weekDays(date, openWeekdays);
+    return week.includes(today) ? today : (week[0] ?? date);
+  }
+  if (from === "mes" && to !== "mes") {
+    const month = date.slice(0, 7);
+    return today.startsWith(month)
+      ? today
+      : firstOpenDayOfMonth(month, openWeekdays);
+  }
+  if (from === "semana" && to === "mes") {
+    return weekDays(date, openWeekdays)[0] ?? date;
+  }
+  return date;
+};

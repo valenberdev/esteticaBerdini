@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
-import { formatTime, formatTurno } from "../lib/dates";
+import { formatTime, formatTurno, toArDate } from "../lib/dates";
 import { treatmentLabel } from "../lib/treatments";
 import type { MessageKind } from "../lib/whatsapp";
 import type { Settings, Treatment } from "../types";
@@ -73,7 +73,9 @@ export default function AppointmentDetailPage() {
 
   return (
     <>
-      <Link to="/admin">← Agenda</Link>
+      <Link to={`/admin?vista=semana&fecha=${toArDate(appointment.startsAt)}`}>
+        ← Agenda
+      </Link>
       <h1>
         {appointment.firstName} {appointment.lastName}
       </h1>

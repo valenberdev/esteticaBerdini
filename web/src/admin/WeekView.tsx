@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { formatDay, formatTime } from "../lib/dates";
 import type { AgendaItem } from "./api";
 
@@ -25,7 +26,9 @@ export default function WeekView({ days, groups, onSelectDay }: Props) {
             <ul className="week-list">
               {groups[day].map((item) => (
                 <li key={item.id}>
-                  {formatTime(item.startsAt)} {item.firstName}
+                  <Link className="week-item" to={`/admin/turno/${item.id}`}>
+                    {formatTime(item.startsAt)} {item.firstName} {item.lastName}
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByDay, monthGrid, weekDays } from "../../src/admin/agenda";
+import { groupByDay, monthGrid, weekDays, focusDate } from "../../src/admin/agenda";
 
 describe("groupByDay", () => {
   it("agrupa por día argentino", () => {
@@ -37,5 +37,45 @@ describe("monthGrid", () => {
     expect(grid.at(-1)?.at(-1)).toBe("2027-01-03");
     expect(grid).toHaveLength(5);
     expect(grid.every((week) => week.length === 7)).toBe(true);
+  });
+});
+
+describe("focusDate", () => {
+  const open = [1, 2, 3, 4];
+
+  it("de semana a día: hoy si está en la semana", () => {
+    expect(focusDate("semana", "dia", "2026-12-10", "2026-12-08", open)).toBe(
+      "2026-12-08",
+    );
+  });
+
+  it("de semana a día: primer día de atención si hoy no está", () => {
+    expect(focusDate("semana", "dia", "2026-12-17", "2026-12-08", open)).toBe(
+      "2026-12-14",
+    );
+  });
+
+  it("de mes a día: primer día de atención de otro mes", () => {
+    expect(focusDate("mes", "dia", "2027-01-01", "2026-12-08", open)).toBe(
+      "2027-01-04",
+    );
+  });
+
+  it("de mes a semana: hoy si está en el mes", () => {
+    expect(focusDate("mes", "semana", "2026-12-01", "2026-12-08", open)).toBe(
+      "2026-12-08",
+    );
+  });
+
+  it("de semana a mes: usa el primer día de atención de la semana", () => {
+    expect(focusDate("semana", "mes", "2026-12-31", "2026-12-08", open)).toBe(
+      "2026-12-28",
+    );
+  });
+
+  it("de día a semana mantiene la fecha", () => {
+    expect(focusDate("dia", "semana", "2026-12-09", "2026-12-08", open)).toBe(
+      "2026-12-09",
+    );
   });
 });

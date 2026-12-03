@@ -63,6 +63,10 @@ describe("AppointmentDetailPage", () => {
     expect(screen.getByText("Dermaplaning")).toBeInTheDocument();
     expect(screen.getByText("martes 8/12, 09:00 a 10:00")).toBeInTheDocument();
     expect(screen.getByText("Reservado por la clienta")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "← Agenda" })).toHaveAttribute(
+      "href",
+      "/admin?vista=semana&fecha=2026-12-08",
+    );
   });
 
   it("cancela con confirmación y ofrece avisar por WhatsApp", async () => {

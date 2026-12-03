@@ -84,4 +84,15 @@ describe("AgendaPage", () => {
       await screen.findByRole("heading", { name: "Semana del lunes 14/12" }),
     ).toBeInTheDocument();
   });
+
+  it("respeta la vista y la fecha de la URL", async () => {
+    render(
+      <MemoryRouter initialEntries={["/admin?vista=dia&fecha=2026-12-09"]}>
+        <AgendaPage />
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole("heading", { name: "miércoles 9/12" }),
+    ).toBeInTheDocument();
+  });
 });

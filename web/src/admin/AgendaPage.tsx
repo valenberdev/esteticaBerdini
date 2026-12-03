@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import {
   addDays,
   formatDay,
@@ -8,7 +8,13 @@ import {
   todayAr,
 } from "../lib/dates";
 import type { Block } from "../types";
-import { groupByDay, monthGrid, weekDays } from "./agenda";
+import {
+  type AgendaView,
+  focusDate,
+  groupByDay,
+  monthGrid,
+  weekDays,
+} from "./agenda";
 import {
   type AgendaItem,
   listAppointments,
@@ -20,13 +26,16 @@ import MonthView from "./MonthView";
 import NotificationsCard from "./NotificationsCard";
 import WeekView from "./WeekView";
 
-type View = "dia" | "semana" | "mes";
-
-const views: { id: View; label: string }[] = [
+const views: { id: AgendaView; label: string }[] = [
   { id: "dia", label: "Día" },
   { id: "semana", label: "Semana" },
   { id: "mes", label: "Mes" },
 ];
+
+const isView = (value: string | null): value is AgendaView =>
+  views.some((v) => v.id === value);
+const isDate = (value: string | null): value is string =>
+  value !== null && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 const shiftMonth = (date: string, delta: number): string => {
   const [year, month] = date.split("-").map(Number);
@@ -42,18 +51,24 @@ const monthTitle = (date: string): string =>
   }).format(new Date(`${date.slice(0, 7)}-01T00:00:00Z`));
 
 export default function AgendaPage() {
-  const [view, setView] = useState<View>("semana");
-  const [date, setDate] = useState(todayAr());
+  const [params, setParams] = useSearchParams();
+  const view: AgendaView = isView(params.get("vista"))
+    ? (params.get("vista") as AgendaView)
+    : "semana";
+  const date = isDate(params.get("fecha"))
+    ? (params.get("fecha") as string)
+    : todayAr();
+
   const [openWeekdays, setOpenWeekdays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [items, setItems] = useState<AgendaItem[]>([]);
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [error, setError] = useState<string | null>(null);
 
+  const go = (nextView: AgendaView, nextDate: string) =>
+    setParams({ vista: nextView, fecha: nextDate }, { replace: true });
+
   const monday = addDays(date, 1 - isoWeekday(date));
-  const grid = useMemo(
-    () => monthGrid(Number(date.slice(0, 4)), Number(date.slice(5, 7))),
-    [date],
-  );
+  const grid = monthGrid(Number(date.slice(0, 4)), Number(date.slice(5, 7)));
 
   const range =
     view === "dia"
@@ -93,8 +108,12 @@ export default function AgendaPage() {
     };
   }, [range.from, range.to]);
 
+  const changeView = (next: AgendaView) =>
+    go(next, focusDate(view, next, date, todayAr(), openWeekdays));
+
   const shift = (delta: number) =>
-    setDate(
+    go(
+      view,
       view === "dia"
         ? addDays(date, delta)
         : view === "semana"
@@ -102,10 +121,7 @@ export default function AgendaPage() {
           : shiftMonth(date, delta),
     );
 
-  const openDay = (day: string) => {
-    setView("dia");
-    setDate(day);
-  };
+  const openDay = (day: string) => go("dia", day);
 
   const groups = groupByDay(items);
   const counts = Object.fromEntries(
@@ -127,7 +143,7 @@ export default function AgendaPage() {
             type="button"
             className="chip"
             aria-pressed={view === v.id}
-            onClick={() => setView(v.id)}
+            onClick={() => changeView(v.id)}
           >
             {v.label}
           </button>
@@ -155,7 +171,7 @@ export default function AgendaPage() {
       <button
         type="button"
         className="link-button"
-        onClick={() => setDate(todayAr())}
+        onClick={() => go(view, todayAr())}
       >
         Hoy
       </button>
