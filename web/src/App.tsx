@@ -9,7 +9,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/reservar" element={<BookingPage />} />
-      <Route path="/admin/turnos/:token" element={<ManageBookingPage />} />
+      <Route path="/turno/:token" element={<ManageBookingPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

@@ -28,3 +28,10 @@ describe("App", () => {
     ).toBeInTheDocument();
   });
 });
+
+it("tiene la ruta del link del turno", () => {
+  renderAt("/turno/abc");
+  expect(
+    screen.queryByRole("heading", { name: "Página no encontrada" }),
+  ).not.toBeInTheDocument();
+});
