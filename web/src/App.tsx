@@ -1,4 +1,8 @@
 import { Route, Routes } from "react-router";
+import AdminHomePage from "./admin/AdminHomePage";
+import AdminLayout from "./admin/AdminLayout";
+import LoginPage from "./admin/LoginPage";
+import RequireAuth from "./admin/RequireAuth";
 import NotFoundPage from "./NotFoundPage";
 import BookingPage from "./public/BookingPage";
 import HomePage from "./public/HomePage";
@@ -10,6 +14,12 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/reservar" element={<BookingPage />} />
       <Route path="/turno/:token" element={<ManageBookingPage />} />
+      <Route path="/admin/login" element={<LoginPage />} />
+      <Route path="/admin" element={<RequireAuth />}>
+        <Route element={<AdminLayout />}>
+          <Route index element={<AdminHomePage />} />
+        </Route>
+      </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

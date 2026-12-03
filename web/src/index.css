@@ -172,3 +172,37 @@ fieldset.options legend {
   flex-direction: column;
   gap: 8px;
 }
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-primary-soft);
+}
+
+.admin-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.admin-nav a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.admin-nav a.active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-size: 1rem;
+  cursor: pointer;
+}
