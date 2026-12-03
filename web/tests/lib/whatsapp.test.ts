@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMessage, whatsAppUrl } from "./whatsapp";
+import { buildMessage, whatsAppUrl } from "../../src/lib/whatsapp";
 
 const data = {
   firstName: "María",

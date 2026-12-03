@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookingDuration, formatDuration, treatmentLabel } from "./treatments";
+import { bookingDuration, formatDuration, treatmentLabel } from "../../src/lib/treatments";
 
 describe("treatments", () => {
   it.each([

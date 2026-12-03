@@ -6,7 +6,7 @@ import {
   formatTurno,
   isoWeekday,
   todayAr,
-} from "./dates";
+} from "../../src/lib/dates";
 
 describe("dates", () => {
   afterEach(() => {

@@ -5,8 +5,8 @@ import {
   type LogEntry,
   type SendResult,
   type Sub,
-} from "./handler.ts";
-import type { DispatchItem } from "./payloads.ts";
+} from "../handler.ts";
+import type { DispatchItem } from "../payloads.ts";
 
 const item = (id: string): DispatchItem => ({
   kind: "reminder",

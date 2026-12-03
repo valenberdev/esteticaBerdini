@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeArPhone } from "./phone";
+import { normalizeArPhone } from "../../src/lib/phone";
 
 describe("normalizeArPhone", () => {
   it.each([

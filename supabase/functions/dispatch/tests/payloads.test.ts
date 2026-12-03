@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { type DispatchItem, payloadFor } from "./payloads.ts";
+import { type DispatchItem, payloadFor } from "../payloads.ts";
 
 const base: Omit<DispatchItem, "kind"> = {
   appointment_id: "a1",

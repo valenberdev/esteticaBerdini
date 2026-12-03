@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookingErrorMessage } from "./errors";
+import { bookingErrorMessage } from "../../src/lib/errors";
 
 describe("bookingErrorMessage", () => {
   it("traduce el horario ocupado", () => {
