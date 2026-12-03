@@ -479,3 +479,31 @@ fieldset.options legend {
   background: var(--color-primary);
   color: #ffffff;
 }
+
+.treatment-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--color-primary-soft);
+}
+
+.treatment-row legend {
+  font-weight: 700;
+  padding: 12px 0 0;
+}
+
+.treatment-row label:not(.option) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.treatment-row input[type="number"] {
+  padding: 10px;
+  border: 1px solid var(--color-primary-soft);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
