@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { groupByDay, monthGrid, weekDays, focusDate } from "../../src/admin/agenda";
+import {
+  groupByDay,
+  monthGrid,
+  weekDays,
+  focusDate,
+  describeBlock,
+} from "../../src/admin/agenda";
 
 describe("groupByDay", () => {
   it("agrupa por día argentino", () => {
@@ -77,5 +83,40 @@ describe("focusDate", () => {
     expect(focusDate("dia", "semana", "2026-12-09", "2026-12-08", open)).toBe(
       "2026-12-09",
     );
+  });
+});
+
+describe("describeBlock", () => {
+  it("un día completo", () => {
+    expect(
+      describeBlock({
+        id: 1,
+        startsAt: "2026-12-10T03:00:00.000Z",
+        endsAt: "2026-12-11T03:00:00.000Z",
+        reason: "",
+      }),
+    ).toBe("jueves 10/12 · Todo el día");
+  });
+
+  it("varios días completos con motivo", () => {
+    expect(
+      describeBlock({
+        id: 1,
+        startsAt: "2026-12-21T03:00:00.000Z",
+        endsAt: "2027-01-01T03:00:00.000Z",
+        reason: "Vacaciones",
+      }),
+    ).toBe("lunes 21/12 al jueves 31/12 · Todo el día · Vacaciones");
+  });
+
+  it("una franja horaria", () => {
+    expect(
+      describeBlock({
+        id: 1,
+        startsAt: "2026-12-07T16:15:00.000Z",
+        endsAt: "2026-12-07T18:30:00.000Z",
+        reason: "trámite",
+      }),
+    ).toBe("lunes 7/12 · 13:15–15:30 · trámite");
   });
 });

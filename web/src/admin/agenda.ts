@@ -1,4 +1,5 @@
-import { addDays, isoWeekday, toArDate } from "../lib/dates";
+import { addDays, isoWeekday, toArDate, formatDay, formatTime } from "../lib/dates";
+import type { Block } from "../types";
 
 export const groupByDay = <T extends { startsAt: string }>(
   items: T[],
@@ -62,4 +63,18 @@ export const focusDate = (
     return weekDays(date, openWeekdays)[0] ?? date;
   }
   return date;
+};
+
+export const describeBlock = (block: Block): string => {
+  const startDay = toArDate(block.startsAt);
+  const endDay = toArDate(new Date(Date.parse(block.endsAt) - 1).toISOString());
+  const fullDay =
+    formatTime(block.startsAt) === "00:00" &&
+    formatTime(block.endsAt) === "00:00";
+  const when = fullDay
+    ? startDay === endDay
+      ? `${formatDay(startDay)} · Todo el día`
+      : `${formatDay(startDay)} al ${formatDay(endDay)} · Todo el día`
+    : `${formatDay(startDay)} · ${formatTime(block.startsAt)}–${formatTime(block.endsAt)}`;
+  return block.reason ? `${when} · ${block.reason}` : when;
 };

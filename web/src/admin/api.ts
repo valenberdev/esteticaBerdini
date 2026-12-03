@@ -267,3 +267,59 @@ export const isWithinBusinessHours = async (
   if (error) throw error;
   return data as boolean;
 };
+
+export type BlockInput = { startsAt: string; endsAt: string; reason: string };
+
+export const listOverlappingAppointments = async (
+  fromIso: string,
+  toIso: string,
+): Promise<AgendaItem[]> => {
+  const { data, error } = await supabase
+    .from("appointments")
+    .select(agendaSelect)
+    .eq("status", "confirmed")
+    .lt("starts_at", toIso)
+    .gt("ends_at", fromIso)
+    .order("starts_at");
+  if (error) throw error;
+  return (data as AppointmentRow[]).map(toAgendaItem);
+};
+
+export const listUpcomingBlocks = async (): Promise<Block[]> => {
+  const { data, error } = await supabase
+    .from("blocks")
+    .select("id, starts_at, ends_at, reason")
+    .gt("ends_at", new Date().toISOString())
+    .order("starts_at");
+  if (error) throw error;
+  return data.map((b) => ({
+    id: b.id,
+    startsAt: b.starts_at,
+    endsAt: b.ends_at,
+    reason: b.reason,
+  }));
+};
+
+export const createBlock = async (input: BlockInput): Promise<Block> => {
+  const { data, error } = await supabase
+    .from("blocks")
+    .insert({
+      starts_at: input.startsAt,
+      ends_at: input.endsAt,
+      reason: input.reason,
+    })
+    .select("id, starts_at, ends_at, reason")
+    .single();
+  if (error) throw error;
+  return {
+    id: data.id,
+    startsAt: data.starts_at,
+    endsAt: data.ends_at,
+    reason: data.reason,
+  };
+};
+
+export const deleteBlock = async (id: number): Promise<void> => {
+  const { error } = await supabase.from("blocks").delete().eq("id", id);
+  if (error) throw error;
+};
