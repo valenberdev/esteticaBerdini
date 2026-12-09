@@ -1662,3 +1662,26 @@ h3 {
   color: var(--color-muted);
   font-size: 0.875rem;
 }
+
+:root {
+  background: var(--color-lilac);
+}
+
+body {
+  background: linear-gradient(180deg, var(--color-lilac) 0%, var(--color-bg) 42%) no-repeat;
+}
+
+.home {
+  background: none;
+}
+
+.home-waves,
+.waves-bg {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+}
+
+.home-waves {
+  background: linear-gradient(180deg, var(--color-lilac) 0%, var(--color-bg) 70%);
+}
