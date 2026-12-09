@@ -1685,3 +1685,16 @@ body {
 .home-waves {
   background: linear-gradient(180deg, var(--color-lilac) 0%, var(--color-bg) 70%);
 }
+
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+}
