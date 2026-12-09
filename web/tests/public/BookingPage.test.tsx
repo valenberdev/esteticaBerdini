@@ -10,25 +10,26 @@ vi.mock("../../src/public/api", () => ({
   createBooking: vi.fn(),
 }));
 
+const laminado = {
+  id: 2,
+  slug: "laminado-cejas",
+  name: "Laminado de cejas",
+  description: "",
+  durationMin: 60,
+  priceArs: null,
+};
+
+const dermaplaning = {
+  id: 4,
+  slug: "dermaplaning",
+  name: "Dermaplaning",
+  description: "",
+  durationMin: 60,
+  priceArs: null,
+};
+
 const catalog: api.Catalog = {
-  treatments: [
-    {
-      id: 2,
-      slug: "laminado-cejas",
-      name: "Laminado de cejas",
-      description: "",
-      durationMin: 60,
-      priceArs: null,
-    },
-    {
-      id: 4,
-      slug: "dermaplaning",
-      name: "Dermaplaning",
-      description: "",
-      durationMin: 60,
-      priceArs: null,
-    },
-  ],
+  treatments: [laminado, dermaplaning],
   comboDurationMin: 120,
   minDaysAhead: 1,
   bookingHorizonDays: 60,
@@ -48,10 +49,14 @@ const renderPage = () =>
     </MemoryRouter>,
   );
 
-const chooseUntilForm = async () => {
-  fireEvent.click(await screen.findByLabelText(/Dermaplaning/));
+const reachForm = async () => {
+  fireEvent.click(await screen.findByRole("button", { name: /Dermaplaning/ }));
+  fireEvent.click(screen.getByRole("button", { name: /No, gracias/ }));
   fireEvent.click(screen.getByRole("button", { name: "martes 8/12" }));
   fireEvent.click(await screen.findByRole("button", { name: "09:00" }));
+};
+
+const submitForm = () => {
   fireEvent.change(screen.getByLabelText("Nombre"), {
     target: { value: "María" },
   });
@@ -83,7 +88,8 @@ describe("BookingPage", () => {
       manageToken: "tok123",
     });
     renderPage();
-    await chooseUntilForm();
+    await reachForm();
+    submitForm();
 
     expect(api.getSlots).toHaveBeenCalledWith("2026-12-08", 4, false);
     expect(api.createBooking).toHaveBeenCalledWith({
@@ -109,13 +115,108 @@ describe("BookingPage", () => {
     ).toBeInTheDocument();
   });
 
+  it("muestra un paso por vez y resume el anterior", async () => {
+    renderPage();
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Dermaplaning/ }),
+    );
+
+    expect(
+      screen.queryByRole("button", { name: /^Laminado de cejas/ }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText("Dermaplaning")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Cambiar tratamiento" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "martes 8/12" }),
+    ).not.toBeInTheDocument();
+    expect(document.activeElement).toHaveAttribute(
+      "aria-label",
+      "Laminado de cejas",
+    );
+  });
+
+  it("suma el laminado y pide los horarios del combo", async () => {
+    renderPage();
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Dermaplaning/ }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Sí, sumar laminado/ }));
+
+    expect(screen.getByText("Sí · 2 h en total")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "martes 8/12" }));
+    await screen.findByRole("button", { name: "09:00" });
+    expect(api.getSlots).toHaveBeenCalledWith("2026-12-08", 4, true);
+  });
+
+  it("saltea el laminado si el tratamiento es el laminado", async () => {
+    renderPage();
+    fireEvent.click(
+      await screen.findByRole("button", { name: /^Laminado de cejas/ }),
+    );
+
+    expect(
+      screen.queryByRole("button", { name: /No, gracias/ }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "martes 8/12" }));
+    await screen.findByRole("button", { name: "09:00" });
+    expect(api.getSlots).toHaveBeenCalledWith("2026-12-08", 2, false);
+  });
+
+  it("no ofrece laminado si no está en el catálogo", async () => {
+    vi.mocked(api.getCatalog).mockResolvedValue({
+      ...catalog,
+      treatments: [dermaplaning],
+    });
+    renderPage();
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Dermaplaning/ }),
+    );
+
+    expect(
+      screen.getByRole("button", { name: "martes 8/12" }),
+    ).toBeInTheDocument();
+  });
+
+  it("cambiar el tratamiento borra los pasos siguientes", async () => {
+    renderPage();
+    await reachForm();
+    expect(screen.getByLabelText("Nombre")).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Cambiar tratamiento" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^Laminado de cejas/ }));
+
+    expect(screen.queryByLabelText("Nombre")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Cambiar día" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "martes 8/12" }),
+    ).toBeInTheDocument();
+  });
+
+  it("elegir de nuevo el mismo día conserva el horario", async () => {
+    renderPage();
+    await reachForm();
+
+    fireEvent.click(screen.getByRole("button", { name: "Cambiar día" }));
+    fireEvent.click(screen.getByRole("button", { name: "martes 8/12" }));
+
+    expect(screen.getByLabelText("Nombre")).toBeInTheDocument();
+    expect(api.getSlots).toHaveBeenCalledTimes(1);
+  });
+
   it("si el horario se ocupó, avisa y vuelve a pedir horarios", async () => {
     vi.mocked(api.createBooking).mockRejectedValue({
       code: "P0001",
       message: "SLOT_UNAVAILABLE",
     });
     renderPage();
-    await chooseUntilForm();
+    await reachForm();
+    submitForm();
 
     expect(
       await screen.findByText(
@@ -132,7 +233,8 @@ describe("BookingPage", () => {
       message: "PHONE_LIMIT",
     });
     renderPage();
-    await chooseUntilForm();
+    await reachForm();
+    submitForm();
 
     expect(
       await screen.findByText(
