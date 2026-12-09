@@ -1,9 +1,11 @@
-import { NavLink, Outlet, useNavigate } from "react-router";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { BlockIcon, CalendarIcon, SettingsIcon } from "../Icons";
 import { signOut } from "./auth";
 
 export default function AdminLayout() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const inAppointment = pathname.startsWith("/admin/turno/");
 
   const handleSignOut = async () => {
     await signOut();
@@ -26,7 +28,13 @@ export default function AdminLayout() {
       </main>
       <nav className="admin-nav">
         <div className="admin-nav-inner">
-          <NavLink className="admin-tab" to="/admin" end>
+          <NavLink
+            className={({ isActive }) =>
+              isActive || inAppointment ? "admin-tab active" : "admin-tab"
+            }
+            to="/admin"
+            end
+          >
             <span className="admin-tab-icon admin-tab-icon-rose">
               <CalendarIcon />
             </span>
