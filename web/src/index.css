@@ -856,11 +856,11 @@ fieldset.options legend {
   color: #ffffff;
 }
 
-@media (min-width: 380px) {
+@media (min-width: 440px) {
   .schedule {
-    grid-template-columns: minmax(0, 1fr) 80px;
-    gap: 10px;
-    padding: 16px 10px;
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 12px;
+    padding: 20px 14px;
   }
 
   .schedule-slots {
@@ -868,14 +868,14 @@ fieldset.options legend {
   }
 
   .schedule-slots:not(:empty) {
-    padding: 0 0 0 10px;
+    padding: 0 0 0 12px;
     border-top: none;
     border-left: 1px solid var(--color-border);
   }
 
   .slot-list {
     position: absolute;
-    inset: 0 0 0 10px;
+    inset: 0 0 0 12px;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
@@ -892,10 +892,6 @@ fieldset.options legend {
     font-size: 0.8125rem;
   }
 
-  .calendar-title {
-    font-size: 0.875rem;
-  }
-
   .calendar td {
     padding: 1px;
   }
@@ -903,22 +899,6 @@ fieldset.options legend {
   .slots {
     grid-template-columns: 1fr;
     padding: 2px 2px 8px 0;
-  }
-}
-
-@media (min-width: 440px) {
-  .schedule {
-    grid-template-columns: minmax(0, 1fr) 104px;
-    gap: 16px;
-    padding: 20px 16px;
-  }
-
-  .schedule-slots:not(:empty) {
-    padding-left: 16px;
-  }
-
-  .slot-list {
-    left: 16px;
   }
 }
 
