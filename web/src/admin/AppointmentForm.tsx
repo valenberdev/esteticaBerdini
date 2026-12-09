@@ -132,7 +132,7 @@ export default function AppointmentForm({
   };
 
   return (
-    <form className="form" onSubmit={handleSubmit} noValidate>
+    <form className="form card" onSubmit={handleSubmit} noValidate>
       {editing ? (
         <p className="summary">
           {appointment.firstName} {appointment.lastName} ·{" "}
@@ -185,7 +185,7 @@ export default function AppointmentForm({
             </select>
           </label>
           {canAddLaminado && (
-            <label className="option option-extra">
+            <label className="treatment-extra">
               <input
                 type="checkbox"
                 checked={withLaminado}

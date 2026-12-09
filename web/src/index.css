@@ -465,6 +465,39 @@ fieldset.options legend {
   border-color: var(--color-primary);
 }
 
+.button-danger {
+  border: 1.5px solid var(--color-error);
+  background: var(--color-surface);
+  color: var(--color-error);
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #fdf1f0;
+}
+
+.button-danger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.2);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  background: var(--color-rose-light);
+}
+
 .button-text {
   width: auto;
   background: transparent;
@@ -964,14 +997,16 @@ fieldset.options legend {
 .whatsapp {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
+  gap: 12px;
   margin: 16px 0;
-  border-radius: var(--radius);
-  background: #efeae2;
 }
 
-.whatsapp h2 {
+.whatsapp h2,
+.whatsapp .note {
+  margin: 0;
+}
+
+.whatsapp .error {
   margin: 0;
 }
 
@@ -983,19 +1018,22 @@ fieldset.options legend {
 }
 
 .whatsapp-bubble {
-  padding: 10px 12px;
-  border: none;
-  border-radius: 12px 12px 4px 12px;
-  background: #d9fdd3;
-  color: #111b21;
-  font: inherit;
-  font-size: 1rem;
+  min-height: 160px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px 18px 6px 18px;
+  background: var(--color-rose-light);
+  color: var(--color-text);
+  font-size: max(1rem, 16px);
+  font-weight: 400;
+  line-height: 1.5;
   resize: vertical;
 }
 
-.whatsapp-send {
-  background: #25d366;
-  color: #ffffff;
+.whatsapp-bubble:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
 }
 
 .warning {
@@ -1003,6 +1041,59 @@ fieldset.options legend {
   border-radius: var(--radius);
   background: #fff4d6;
   color: #7a5b00;
+}
+
+.detail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.detail-card p {
+  margin: 0;
+}
+
+.detail-card .summary {
+  color: var(--color-primary);
+  font-size: 1.125rem;
+}
+
+.detail-card a {
+  font-weight: 600;
+}
+
+.detail-card .warning {
+  align-self: stretch;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.origin-tag {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.origin-tag-client {
+  background: var(--color-rose);
+}
+
+.origin-tag-admin {
+  background: var(--color-lilac);
+}
+
+.form.card .summary {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.form.card .warning,
+.form.card .error {
+  margin: 0;
 }
 
 .actions {
@@ -1137,6 +1228,11 @@ fieldset.options legend {
   background: var(--color-surface);
   font-weight: 600;
   cursor: pointer;
+}
+
+.form label.treatment-extra {
+  flex-direction: row;
+  margin-bottom: 0;
 }
 
 .treatment-extra input[type="checkbox"] {

@@ -64,7 +64,9 @@ export default function AppointmentDetailPage() {
     return (
       <>
         <p>No encontramos este turno.</p>
-        <Link to="/admin">Volver a la agenda</Link>
+        <Link className="button button-secondary" to="/admin">
+          Volver a la agenda
+        </Link>
       </>
     );
   }
@@ -73,32 +75,45 @@ export default function AppointmentDetailPage() {
 
   return (
     <>
-      <Link to={`/admin?vista=semana&fecha=${toArDate(appointment.startsAt)}`}>
+      <Link
+        className="back-link"
+        to={`/admin?vista=semana&fecha=${toArDate(appointment.startsAt)}`}
+      >
         ← Agenda
       </Link>
       <h1>
         {appointment.firstName} {appointment.lastName}
       </h1>
-      <p className="summary">
-        {treatmentLabel(
-          appointment.treatmentName,
-          appointment.includesLaminado,
-        )}
-      </p>
-      <p>
-        {formatTurno(appointment.startsAt)} a {formatTime(appointment.endsAt)}
-      </p>
-      {appointment.phoneE164 && (
-        <p>
-          <a href={`tel:${appointment.phoneE164}`}>{appointment.phoneE164}</a>
+      <div className="card detail-card">
+        <p className="summary">
+          {treatmentLabel(
+            appointment.treatmentName,
+            appointment.includesLaminado,
+          )}
         </p>
-      )}
-      <p className="note">
-        {appointment.createdBy === "client"
-          ? "Reservado por la clienta"
-          : "Cargado por vos"}
-      </p>
-      {cancelled && <p className="warning">Turno cancelado</p>}
+        <p>
+          {formatTurno(appointment.startsAt)} a {formatTime(appointment.endsAt)}
+        </p>
+        {appointment.phoneE164 && (
+          <p>
+            <a href={`tel:${appointment.phoneE164}`}>
+              {appointment.phoneE164}
+            </a>
+          </p>
+        )}
+        <p
+          className={
+            appointment.createdBy === "client"
+              ? "origin-tag origin-tag-client"
+              : "origin-tag origin-tag-admin"
+          }
+        >
+          {appointment.createdBy === "client"
+            ? "Reservado por la clienta"
+            : "Cargado por vos"}
+        </p>
+        {cancelled && <p className="warning">Turno cancelado</p>}
+      </div>
 
       {message && (
         <WhatsAppPreview
@@ -134,7 +149,7 @@ export default function AppointmentDetailPage() {
             Mover o cambiar duración
           </button>
           <button
-            className="button button-secondary"
+            className="button button-danger"
             type="button"
             onClick={() => setMode("confirm-cancel")}
           >
@@ -144,9 +159,13 @@ export default function AppointmentDetailPage() {
       )}
 
       {mode === "confirm-cancel" && (
-        <div className="confirm">
+        <div className="card confirm">
           <p>¿Seguro que querés cancelar este turno?</p>
-          <button className="button" type="button" onClick={handleCancel}>
+          <button
+            className="button button-danger"
+            type="button"
+            onClick={handleCancel}
+          >
             Sí, cancelar
           </button>
           <button

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { WhatsAppIcon } from "../Icons";
 import { treatmentLabel } from "../lib/treatments";
 import { buildMessage, type MessageKind, whatsAppUrl } from "../lib/whatsapp";
 import type { AgendaItem } from "./api";
@@ -30,7 +31,11 @@ export default function WhatsAppPreview({ kind, appointment, onClose }: Props) {
   );
 
   return (
-    <section className="whatsapp" role="dialog" aria-label={titles[kind]}>
+    <section
+      className="card whatsapp"
+      role="dialog"
+      aria-label={titles[kind]}
+    >
       <h2>{titles[kind]}</h2>
       <p className="note">
         Para {appointment.firstName} {appointment.lastName}
@@ -46,10 +51,11 @@ export default function WhatsAppPreview({ kind, appointment, onClose }: Props) {
       </label>
       {appointment.phoneE164 ? (
         <a
-          className="button whatsapp-send"
+          className="button"
           href={whatsAppUrl(appointment.phoneE164, text)}
           onClick={onClose}
         >
+          <WhatsAppIcon />
           Enviar por WhatsApp
         </a>
       ) : (
