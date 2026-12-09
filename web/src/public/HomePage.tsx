@@ -23,9 +23,9 @@ export default function HomePage() {
         />
       </svg>
       <div className="home-content">
-        <h1 className="home-brand">
-          <span className="home-brand-kicker">Estética</span>{" "}
-          <span className="home-brand-name">Andrea Berdini</span>
+        <h1 className="brand-lockup">
+          <span className="brand-kicker">Estética</span>{" "}
+          <span className="brand-name">Andrea Berdini</span>
         </h1>
         <p className="tagline">Tu belleza, mi pasión</p>
         <Link className="button home-cta" to="/reservar">
