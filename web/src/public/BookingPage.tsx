@@ -132,7 +132,26 @@ export default function BookingPage() {
   }
 
   return (
-    <main className="page">
+    <main className="page booking">
+      <svg
+        className="booking-waves"
+        viewBox="0 0 390 844"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          className="booking-wave-lilac"
+          d="M0 330C120 290 250 300 390 350V470C262 420 128 412 0 450Z"
+        />
+        <path
+          className="booking-wave-rose-light"
+          d="M0 560C110 528 200 560 270 610C326 650 360 680 390 700V844H0Z"
+        />
+        <path
+          className="booking-wave-rose"
+          d="M0 786C112 740 252 730 390 766V844H0Z"
+        />
+      </svg>
       <header className="screen-header">
         <Link className="back-button" to="/" aria-label="Volver">
           <ArrowLeftIcon />
