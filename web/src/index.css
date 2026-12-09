@@ -327,60 +327,8 @@ fieldset.options legend {
   margin-bottom: 12px;
 }
 
-.option {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 12px;
-  margin-bottom: 8px;
-  border-radius: var(--radius);
-  background: var(--color-surface);
-}
-
-.option span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.option small {
-  color: var(--color-muted);
-}
-
-.option-extra {
-  background: var(--color-rose-light);
-}
-
 .summary {
   font-weight: 600;
-}
-
-.chips {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-}
-
-.chip {
-  flex: 0 0 auto;
-  padding: 10px 14px;
-  border: 1px solid var(--color-primary);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-primary);
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--color-primary);
-  color: #ffffff;
-}
-
-.chips-wrap {
-  flex-wrap: wrap;
-  overflow-x: visible;
 }
 
 .form {
@@ -443,13 +391,6 @@ fieldset.options legend {
   accent-color: var(--color-primary);
 }
 
-.field-error {
-  margin: 0;
-  color: var(--color-error);
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
 .note {
   color: var(--color-muted);
   font-size: 0.9rem;
@@ -495,16 +436,6 @@ fieldset.options legend {
 }
 
 .back-link:hover {
-  background: var(--color-rose-light);
-}
-
-.button-text {
-  width: auto;
-  background: transparent;
-  color: var(--color-primary);
-}
-
-.button-text:hover:not(:disabled) {
   background: var(--color-rose-light);
 }
 
