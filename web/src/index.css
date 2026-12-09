@@ -549,7 +549,7 @@ h3 {
   justify-content: flex-end;
   max-width: 480px;
   margin: 0 auto;
-  padding: calc(4px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));
+  padding: calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));
 }
 
 .admin-header .admin-signout {
