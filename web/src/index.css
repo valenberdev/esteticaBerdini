@@ -163,12 +163,13 @@ h3 {
   opacity: 0.75;
 }
 
-.booking {
+.booking,
+.admin {
   position: relative;
   isolation: isolate;
 }
 
-.booking-waves {
+.waves-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -178,17 +179,17 @@ h3 {
   pointer-events: none;
 }
 
-.booking-wave-lilac {
+.waves-bg-lilac {
   fill: var(--color-lilac);
   opacity: 0.45;
 }
 
-.booking-wave-rose-light {
+.waves-bg-rose-light {
   fill: var(--color-rose-light);
   opacity: 0.9;
 }
 
-.booking-wave-rose {
+.waves-bg-rose {
   fill: var(--color-rose);
   opacity: 0.6;
 }

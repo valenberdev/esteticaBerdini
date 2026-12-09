@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { BlockIcon, CalendarIcon, SettingsIcon } from "../Icons";
+import WavesBackground from "../WavesBackground";
 import { signOut } from "./auth";
 
 export default function AdminLayout() {
@@ -14,6 +15,7 @@ export default function AdminLayout() {
 
   return (
     <div className="admin">
+      <WavesBackground />
       <header className="admin-header">
         <button
           className="link-button admin-signout"
