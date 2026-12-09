@@ -1663,29 +1663,6 @@ h3 {
   font-size: 0.875rem;
 }
 
-:root {
-  background: var(--color-lilac);
-}
-
-body {
-  background: linear-gradient(180deg, var(--color-lilac) 0%, var(--color-bg) 42%) no-repeat;
-}
-
-.home {
-  background: none;
-}
-
-.home-waves,
-.waves-bg {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 100lvh;
-}
-
-.home-waves {
-  background: linear-gradient(180deg, var(--color-lilac) 0%, var(--color-bg) 70%);
-}
-
 input[type="date"],
 input[type="time"] {
   -webkit-appearance: none;
@@ -1697,4 +1674,33 @@ input[type="time"] {
 input[type="date"]::-webkit-date-and-time-value,
 input[type="time"]::-webkit-date-and-time-value {
   text-align: left;
+}
+
+:root {
+  background: var(--color-lilac);
+}
+
+body {
+  background: linear-gradient(180deg, var(--color-lilac) 0%, var(--color-bg) 42%) no-repeat;
+}
+
+body:has(.home, .booking, .admin) {
+  background: none;
+}
+
+.home {
+  background: none;
+}
+
+.home-waves,
+.waves-bg {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 96px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 96px), transparent);
+}
+
+.home-waves {
+  background: linear-gradient(180deg, var(--color-lilac) 0%, var(--color-bg) 70%);
 }
