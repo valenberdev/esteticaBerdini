@@ -1,6 +1,7 @@
 @import "@fontsource/montserrat/latin-400.css";
 @import "@fontsource/montserrat/latin-600.css";
 @import "@fontsource/montserrat/latin-600-italic.css";
+@import "@fontsource/great-vibes/latin-400.css";
 
 :root {
   --color-bg: #faf7fe;
@@ -20,6 +21,7 @@
   --shadow-card: 0 4px 16px rgba(123, 74, 94, 0.08);
   --focus-ring: 0 0 0 3px rgba(123, 74, 94, 0.25);
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Great Vibes", cursive;
   color-scheme: light;
   font-family: var(--font-sans);
   font-weight: 400;
