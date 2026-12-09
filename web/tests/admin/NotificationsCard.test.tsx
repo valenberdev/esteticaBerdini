@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "../../src/admin/api";
 import NotificationsCard from "../../src/admin/NotificationsCard";
@@ -94,6 +94,40 @@ describe("NotificationsCard", () => {
     );
     expect(
       await screen.findByText(/Bloqueaste las notificaciones/),
+    ).toBeInTheDocument();
+  });
+
+  it("con hideWhenActive se oculta si ya están activadas", async () => {
+    vi.mocked(push.notificationPermission).mockReturnValue("granted");
+    vi.mocked(api.getNotificationStatus).mockResolvedValue({
+      ...emptyStatus,
+      subscriptions: 2,
+    });
+    const { container } = render(<NotificationsCard hideWhenActive />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(api.getNotificationStatus).toHaveBeenCalled();
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("con hideWhenActive muestra el botón si no están activadas", async () => {
+    render(<NotificationsCard hideWhenActive />);
+    expect(
+      await screen.findByRole("button", { name: "Activar notificaciones" }),
+    ).toBeInTheDocument();
+  });
+
+  it("con hideWhenActive muestra el error aunque estén activadas", async () => {
+    vi.mocked(push.notificationPermission).mockReturnValue("granted");
+    vi.mocked(api.getNotificationStatus).mockResolvedValue({
+      subscriptions: 1,
+      lastOkAt: null,
+      lastError: { message: "subscription gone", at: "2026-12-08T12:00:00Z" },
+    });
+    render(<NotificationsCard hideWhenActive />);
+    expect(
+      await screen.findByText(/Hubo un problema con las notificaciones/),
     ).toBeInTheDocument();
   });
 });

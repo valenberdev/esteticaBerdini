@@ -191,7 +191,7 @@ export default function AgendaPage() {
       <Link className="button fab" to="/admin/turno/nuevo">
         Nuevo turno
       </Link>
-      <NotificationsCard />
+      <NotificationsCard hideWhenActive />
     </>
   );
 }

@@ -12,7 +12,11 @@ import {
   savePushSubscription,
 } from "./api";
 
-export default function NotificationsCard() {
+type Props = {
+  hideWhenActive?: boolean;
+};
+
+export default function NotificationsCard({ hideWhenActive = false }: Props) {
   const [status, setStatus] = useState<NotificationStatus | null>(null);
   const [activating, setActivating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,6 +78,14 @@ export default function NotificationsCard() {
     status !== null &&
     status.subscriptions > 0 &&
     notificationPermission() === "granted";
+
+  if (
+    hideWhenActive &&
+    !error &&
+    (status === null || (active && !status.lastError))
+  ) {
+    return null;
+  }
 
   return (
     <section className="card">
