@@ -6,4 +6,6 @@ dist
 supabase/.temp
 supabase/.branches
 supabase/functions/.env
-supabase/snippetsdocs/design/referencias/
+supabase/snippets
+docs/design/referencias/
+.claude/
