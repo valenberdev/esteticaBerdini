@@ -45,6 +45,10 @@ export default function LoginPage() {
           <span className="brand-kicker">Estética</span>{" "}
           <span className="brand-name">Andrea Berdini</span>
         </h1>
+        <div className="login-welcome">
+          <h2>Bienvenida</h2>
+          <p>Ingresá a tu cuenta</p>
+        </div>
         <form className="form login-form" onSubmit={handleSubmit}>
           <label>
             Email

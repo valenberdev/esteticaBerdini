@@ -135,7 +135,7 @@ export default function ManageBookingPage() {
         <div className="card confirm">
           <p>¿Seguro que querés cancelarlo?</p>
           <button
-            className="button"
+            className="button button-danger"
             type="button"
             onClick={handleCancel}
             disabled={cancelling}

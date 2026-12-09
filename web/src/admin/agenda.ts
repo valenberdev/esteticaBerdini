@@ -4,6 +4,7 @@ import {
   toArDate,
   formatDay,
   formatTime,
+  startOfDayIso,
 } from "../lib/dates";
 import type { Block } from "../types";
 
@@ -25,6 +26,25 @@ export const weekDays = (date: string, openWeekdays: number[]): string[] => {
   return Array.from({ length: 7 }, (_, i) => addDays(monday, i)).filter((day) =>
     openWeekdays.includes(isoWeekday(day)),
   );
+};
+
+export const blocksOnDay = (blocks: Block[], day: string): Block[] => {
+  const from = Date.parse(startOfDayIso(day));
+  const to = Date.parse(startOfDayIso(addDays(day, 1)));
+  return blocks.filter(
+    (block) =>
+      Date.parse(block.startsAt) < to && Date.parse(block.endsAt) > from,
+  );
+};
+
+export const blockLabel = (block: Block, day: string): string => {
+  const wholeDay =
+    Date.parse(block.startsAt) <= Date.parse(startOfDayIso(day)) &&
+    Date.parse(block.endsAt) >= Date.parse(startOfDayIso(addDays(day, 1)));
+  const when = wholeDay
+    ? "Bloqueado todo el día"
+    : `Bloqueado ${formatTime(block.startsAt)}–${formatTime(block.endsAt)}`;
+  return block.reason ? `${when} · ${block.reason}` : when;
 };
 
 export type AgendaView = "dia" | "semana" | "mes";

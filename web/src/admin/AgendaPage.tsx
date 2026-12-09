@@ -176,6 +176,7 @@ export default function AgendaPage() {
         <WeekView
           days={weekDays(date, openWeekdays)}
           groups={groups}
+          blocks={blocks}
           onSelectDay={openDay}
         />
       )}
