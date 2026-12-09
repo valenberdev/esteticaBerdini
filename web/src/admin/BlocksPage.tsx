@@ -49,7 +49,7 @@ export default function BlocksPage() {
       {blocks?.length === 0 && (
         <p className="note">No tenés bloqueos próximos.</p>
       )}
-      <ul className="agenda-list">
+      <ul className="agenda-list block-list">
         {blocks?.map((block) => (
           <li key={block.id} className="agenda-block block-row">
             <span>{describeBlock(block)}</span>
@@ -57,7 +57,7 @@ export default function BlocksPage() {
               <span className="block-actions">
                 <button
                   type="button"
-                  className="link-button"
+                  className="link-button link-danger"
                   onClick={() => remove(block.id)}
                 >
                   Sí, quitar

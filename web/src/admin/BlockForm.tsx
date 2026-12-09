@@ -82,8 +82,8 @@ export default function BlockForm({ onCreated }: { onCreated: () => void }) {
   return (
     <form className="form card" onSubmit={handleSubmit} noValidate>
       <h2>Nuevo bloqueo</h2>
-      <div className="agenda-toolbar">
-        <label className="option">
+      <div className="choice-group">
+        <label className="choice">
           <input
             type="radio"
             name="mode"
@@ -95,7 +95,7 @@ export default function BlockForm({ onCreated }: { onCreated: () => void }) {
           />
           <span>Días completos</span>
         </label>
-        <label className="option">
+        <label className="choice">
           <input
             type="radio"
             name="mode"

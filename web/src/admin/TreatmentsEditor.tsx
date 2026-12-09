@@ -92,7 +92,7 @@ function TreatmentRow({
             onChange={(e) => setPrice(e.target.value)}
           />
         </label>
-        <label className="option">
+        <label className="check-row">
           <input
             type="checkbox"
             checked={active}

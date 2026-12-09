@@ -111,7 +111,7 @@ export default function GeneralSettingsForm({ settings, onSaved }: Props) {
           />
         </label>
       ))}
-      <label className="option">
+      <label className="check-row">
         <input
           type="checkbox"
           checked={showPrices}

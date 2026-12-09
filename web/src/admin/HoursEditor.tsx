@@ -159,7 +159,7 @@ export default function HoursEditor({
                   </label>
                   <button
                     type="button"
-                    className="link-button"
+                    className="link-button link-danger"
                     onClick={() =>
                       update(
                         weekday,
@@ -173,7 +173,7 @@ export default function HoursEditor({
               ))}
               <button
                 type="button"
-                className="link-button"
+                className="link-button add-range"
                 onClick={() =>
                   update(weekday, [...ranges, { start: "09:00", end: "12:00" }])
                 }
