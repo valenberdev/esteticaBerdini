@@ -38,7 +38,14 @@ export default function DayView({
         ) : (
           item && (
             <li key={item.id}>
-              <Link className="agenda-item" to={`/admin/turno/${item.id}`}>
+              <Link
+                className={
+                  item.createdBy === "admin"
+                    ? "agenda-item agenda-item-admin"
+                    : "agenda-item agenda-item-client"
+                }
+                to={`/admin/turno/${item.id}`}
+              >
                 <span className="agenda-time">
                   {formatTime(item.startsAt)}–{formatTime(item.endsAt)}
                 </span>

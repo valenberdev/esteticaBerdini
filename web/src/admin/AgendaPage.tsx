@@ -7,6 +7,7 @@ import {
   startOfDayIso,
   todayAr,
 } from "../lib/dates";
+import { ChevronLeftIcon, ChevronRightIcon } from "../Icons";
 import type { Block } from "../types";
 import {
   type AgendaView,
@@ -125,44 +126,46 @@ export default function AgendaPage() {
   return (
     <>
       <div className="agenda-toolbar">
-        {views.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            className="chip"
-            aria-pressed={view === v.id}
-            onClick={() => changeView(v.id)}
-          >
-            {v.label}
-          </button>
-        ))}
+        <div className="segmented">
+          {views.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className="segmented-option"
+              aria-pressed={view === v.id}
+              onClick={() => changeView(v.id)}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="link-button agenda-today"
+          onClick={() => go(view, todayAr())}
+        >
+          Hoy
+        </button>
       </div>
       <div className="agenda-nav">
         <button
           type="button"
-          className="link-button"
+          className="round-button"
           aria-label="Anterior"
           onClick={() => shift(-1)}
         >
-          ‹
+          <ChevronLeftIcon />
         </button>
         <h1>{title}</h1>
         <button
           type="button"
-          className="link-button"
+          className="round-button"
           aria-label="Siguiente"
           onClick={() => shift(1)}
         >
-          ›
+          <ChevronRightIcon />
         </button>
       </div>
-      <button
-        type="button"
-        className="link-button"
-        onClick={() => go(view, todayAr())}
-      >
-        Hoy
-      </button>
       {error && (
         <p className="error" role="alert">
           {error}
