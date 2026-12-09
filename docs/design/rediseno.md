@@ -84,7 +84,7 @@ Un paso por vez. Al terminar cada uno: test, lint, build, revisión visual a 390
 2. **Inicio** (`HomePage`): fondo con ondas lila y rosa (SVG inline o CSS), nombre de la marca en manuscrita grande, la frase actual "Tu belleza, mi pasión" y el botón "Reservar turno". Referencia: `inicio.png`.
 3. **Reserva** (`BookingPage`, `TreatmentPicker`, `DayPicker`, `SlotList`, `ClientForm`):
    - Tratamientos como cards pastel que alternan rosa, lila y rosa claro, sin imágenes. La seleccionada lleva borde de 2px `--color-primary` y check. La opción de sumar laminado va como card chica. Referencia: `servicios.png`.
-   - Calendario en card blanca: días disponibles en círculo lila, día elegido en círculo malva con texto blanco, días no disponibles en gris tenue. Horarios como píldoras a la derecha del calendario si el ancho es de 380px o más; debajo si es menor. Referencia: `fecha-hora.png`.
+   - Calendario en card blanca: días disponibles en círculo lila, día elegido en círculo malva con texto blanco, días no disponibles en gris tenue. Horarios como píldoras debajo del calendario en celulares; a la derecha del calendario desde 440px de ancho (tablet y escritorio), para que los días del calendario no queden chicos al tocarlos. Referencia: `fecha-hora.png`.
    - Datos de la clienta en un panel con fondo `--color-rose-light` y esquinas superiores redondeadas, dentro del flujo de la página (no modal). Referencia: `panel-final.png`.
 4. **Confirmación y gestión** (`BookingConfirmed`, `ManageBookingPage`): bloque superior con check verde en círculo blanco, resumen del turno en card y acciones debajo. Referencia: `confirmacion.png`.
 5. **Login admin** (`LoginPage`): estilo "Bienvenido" con ondas y título grande. Referencia: `login.png`.
