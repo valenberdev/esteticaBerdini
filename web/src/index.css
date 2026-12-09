@@ -1276,11 +1276,11 @@ h3 {
 
 .client-panel {
   gap: 16px;
-  margin: 32px calc(-16px - env(safe-area-inset-right)) calc(-48px - env(safe-area-inset-bottom)) calc(-16px - env(safe-area-inset-left));
-  padding: 28px calc(20px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
-  border-radius: 32px 32px 0 0;
+  margin: 8px 0 0;
+  padding: 28px 20px 24px;
+  border-radius: 32px;
   background: var(--color-rose-light);
-  box-shadow: 0 -4px 16px rgba(123, 74, 94, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 .client-panel h2 {
