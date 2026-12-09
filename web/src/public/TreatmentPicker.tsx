@@ -1,55 +1,33 @@
-import {
-  bookingDuration,
-  formatDuration,
-  formatPrice,
-  LAMINADO_SLUG,
-} from "../lib/treatments";
 import { CheckIcon } from "../Icons";
+import { formatDuration, formatPrice } from "../lib/treatments";
 import type { Treatment } from "../types";
 
 const TONES = ["rose", "lilac", "rose-light"];
 
-type Selection = { treatmentId: number | null; withLaminado: boolean };
-
 type Props = {
   treatments: Treatment[];
-  comboDurationMin: number;
   showPrices: boolean;
   selectedId: number | null;
-  withLaminado: boolean;
-  onChange: (selection: Selection) => void;
+  onSelect: (id: number) => void;
 };
 
 export default function TreatmentPicker({
   treatments,
-  comboDurationMin,
   showPrices,
   selectedId,
-  withLaminado,
-  onChange,
+  onSelect,
 }: Props) {
-  const selected = treatments.find((t) => t.id === selectedId) ?? null;
-  const laminadoAvailable = treatments.some((t) => t.slug === LAMINADO_SLUG);
-  const canAddLaminado =
-    selected !== null && selected.slug !== LAMINADO_SLUG && laminadoAvailable;
-
   return (
-    <fieldset className="options treatment-list">
-      <legend>Elegí tu tratamiento</legend>
+    <section className="treatment-list">
+      <h2>Elegí tu tratamiento</h2>
       {treatments.map((t, index) => (
-        <label
+        <button
           key={t.id}
+          type="button"
           className={`treatment-card treatment-card-${TONES[index % TONES.length]}`}
+          aria-pressed={t.id === selectedId}
+          onClick={() => onSelect(t.id)}
         >
-          <input
-            className="sr-only"
-            type="radio"
-            name="treatment"
-            checked={t.id === selectedId}
-            onChange={() =>
-              onChange({ treatmentId: t.id, withLaminado: false })
-            }
-          />
           <span className="treatment-card-body">
             <strong>{t.name}</strong>
             {t.description && <small>{t.description}</small>}
@@ -60,38 +38,11 @@ export default function TreatmentPicker({
                 ` · ${formatPrice(t.priceArs)}`}
             </small>
           </span>
-          <span className="treatment-card-check">
+          <span className="treatment-card-check" aria-hidden="true">
             <CheckIcon />
           </span>
-        </label>
+        </button>
       ))}
-      {canAddLaminado && (
-        <label className="treatment-extra">
-          <input
-            type="checkbox"
-            checked={withLaminado}
-            onChange={(e) =>
-              onChange({
-                treatmentId: selected.id,
-                withLaminado: e.target.checked,
-              })
-            }
-          />
-          <span>Sumar laminado de cejas</span>
-        </label>
-      )}
-      {selected && (
-        <p className="summary">
-          Duración:{" "}
-          {formatDuration(
-            bookingDuration(
-              selected.durationMin,
-              withLaminado,
-              comboDurationMin,
-            ),
-          )}
-        </p>
-      )}
-    </fieldset>
+    </section>
   );
 }

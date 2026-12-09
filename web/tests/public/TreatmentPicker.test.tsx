@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { useState } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import TreatmentPicker from "../../src/public/TreatmentPicker";
 import type { Treatment } from "../../src/types";
 
@@ -31,64 +30,74 @@ const treatments: Treatment[] = [
   },
 ];
 
-const Harness = ({ showPrices = false }: { showPrices?: boolean }) => {
-  const [selection, setSelection] = useState<{
-    treatmentId: number | null;
-    withLaminado: boolean;
-  }>({
-    treatmentId: null,
-    withLaminado: false,
-  });
-  return (
-    <TreatmentPicker
-      treatments={treatments}
-      comboDurationMin={120}
-      showPrices={showPrices}
-      selectedId={selection.treatmentId}
-      withLaminado={selection.withLaminado}
-      onChange={setSelection}
-    />
-  );
-};
-
 describe("TreatmentPicker", () => {
-  it("no ofrece sumar laminado si no hay tratamiento elegido", () => {
-    render(<Harness />);
+  it("muestra cada tratamiento con su duración", () => {
+    render(
+      <TreatmentPicker
+        treatments={treatments}
+        showPrices={false}
+        selectedId={null}
+        onSelect={vi.fn()}
+      />,
+    );
     expect(
-      screen.queryByLabelText(/Sumar laminado de cejas/),
-    ).not.toBeInTheDocument();
-  });
-
-  it("ofrece sumar laminado y muestra la duración del combo", () => {
-    render(<Harness />);
-    fireEvent.click(screen.getByLabelText(/Dermaplaning/));
-    expect(screen.getByText("Duración: 1 h")).toBeInTheDocument();
-    fireEvent.click(screen.getByLabelText(/Sumar laminado de cejas/));
-    expect(screen.getByText("Duración: 2 h")).toBeInTheDocument();
-  });
-
-  it("no ofrece sumar laminado al propio laminado", () => {
-    render(<Harness />);
-    fireEvent.click(screen.getByLabelText(/^Laminado de cejas/));
+      screen.getByRole("button", { name: /Extensiones de pestañas/ }),
+    ).toHaveTextContent("1 h 30");
     expect(
-      screen.queryByLabelText(/Sumar laminado de cejas/),
-    ).not.toBeInTheDocument();
+      screen.getByRole("button", { name: /Dermaplaning/ }),
+    ).toHaveTextContent("Piel más lisa.");
   });
 
-  it("cambiar de tratamiento desmarca el laminado", () => {
-    render(<Harness />);
-    fireEvent.click(screen.getByLabelText(/Dermaplaning/));
-    fireEvent.click(screen.getByLabelText(/Sumar laminado de cejas/));
-    fireEvent.click(screen.getByLabelText(/Extensiones de pestañas/));
-    expect(screen.getByLabelText(/Sumar laminado de cejas/)).not.toBeChecked();
-    expect(screen.getByText("Duración: 1 h 30")).toBeInTheDocument();
+  it("avisa el tratamiento elegido", () => {
+    const onSelect = vi.fn();
+    render(
+      <TreatmentPicker
+        treatments={treatments}
+        showPrices={false}
+        selectedId={null}
+        onSelect={onSelect}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Dermaplaning/ }));
+    expect(onSelect).toHaveBeenCalledWith(4);
+  });
+
+  it("marca el tratamiento elegido", () => {
+    render(
+      <TreatmentPicker
+        treatments={treatments}
+        showPrices={false}
+        selectedId={4}
+        onSelect={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: /Dermaplaning/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("button", { name: /^Laminado de cejas/ }),
+    ).toHaveAttribute("aria-pressed", "false");
   });
 
   it("muestra precios solo si están habilitados", () => {
-    const { unmount } = render(<Harness />);
+    const { unmount } = render(
+      <TreatmentPicker
+        treatments={treatments}
+        showPrices={false}
+        selectedId={null}
+        onSelect={vi.fn()}
+      />,
+    );
     expect(screen.queryByText(/15\.000/)).not.toBeInTheDocument();
     unmount();
-    render(<Harness showPrices />);
+    render(
+      <TreatmentPicker
+        treatments={treatments}
+        showPrices
+        selectedId={null}
+        onSelect={vi.fn()}
+      />,
+    );
     expect(screen.getByText(/15\.000/)).toBeInTheDocument();
   });
 });
