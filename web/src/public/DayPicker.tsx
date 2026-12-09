@@ -6,6 +6,7 @@ import {
   weekdayLabels,
 } from "../lib/calendar";
 import { bookableDays, formatDay, todayAr } from "../lib/dates";
+import { ChevronLeftIcon, ChevronRightIcon } from "../Icons";
 
 type Props = {
   openWeekdays: number[];
@@ -48,27 +49,27 @@ export default function DayPicker({
   }
 
   return (
-    <section>
+    <section className="day-picker">
       <h2>Elegí el día</h2>
       <div className="calendar-nav">
         <button
           type="button"
-          className="link-button"
+          className="calendar-arrow"
           aria-label="Mes anterior"
           disabled={month <= firstMonth}
           onClick={() => setMonth(shiftMonth(month, -1))}
         >
-          ‹
+          <ChevronLeftIcon />
         </button>
         <span className="calendar-title">{formatMonth(month)}</span>
         <button
           type="button"
-          className="link-button"
+          className="calendar-arrow"
           aria-label="Mes siguiente"
           disabled={month >= lastMonth}
           onClick={() => setMonth(shiftMonth(month, 1))}
         >
-          ›
+          <ChevronRightIcon />
         </button>
       </div>
       <table className="calendar">

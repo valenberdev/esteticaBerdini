@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { ArrowLeftIcon } from "../Icons";
 import { formatTurno } from "../lib/dates";
 import { bookingErrorMessage } from "../lib/errors";
 import { treatmentLabel } from "../lib/treatments";
@@ -132,8 +133,12 @@ export default function BookingPage() {
 
   return (
     <main className="page">
-      <Link to="/">← Volver</Link>
-      <h1>Reservá tu turno</h1>
+      <header className="screen-header">
+        <Link className="back-button" to="/" aria-label="Volver">
+          <ArrowLeftIcon />
+        </Link>
+        <h1>Reservá tu turno</h1>
+      </header>
       <TreatmentPicker
         treatments={catalog.treatments}
         comboDurationMin={catalog.comboDurationMin}
@@ -143,28 +148,30 @@ export default function BookingPage() {
         onChange={handleSelection}
       />
       {treatment && (
-        <DayPicker
-          openWeekdays={catalog.openWeekdays}
-          minDaysAhead={catalog.minDaysAhead}
-          bookingHorizonDays={catalog.bookingHorizonDays}
-          selected={day}
-          onSelect={handleDay}
-        />
-      )}
-      {treatment && day && (
-        <>
-          {notice && (
-            <p className="error" role="alert">
-              {notice}
-            </p>
-          )}
-          <SlotList
-            slots={slots}
-            loading={loadingSlots}
-            selected={startsAt}
-            onSelect={setStartsAt}
+        <div className="card schedule">
+          <DayPicker
+            openWeekdays={catalog.openWeekdays}
+            minDaysAhead={catalog.minDaysAhead}
+            bookingHorizonDays={catalog.bookingHorizonDays}
+            selected={day}
+            onSelect={handleDay}
           />
-        </>
+          <div className="schedule-slots">
+            {day && (
+              <SlotList
+                slots={slots}
+                loading={loadingSlots}
+                selected={startsAt}
+                onSelect={setStartsAt}
+              />
+            )}
+          </div>
+        </div>
+      )}
+      {treatment && day && notice && (
+        <p className="error" role="alert">
+          {notice}
+        </p>
       )}
       {startsAt && (
         <ClientForm

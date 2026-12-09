@@ -4,8 +4,10 @@ import {
   formatPrice,
   LAMINADO_SLUG,
 } from "../lib/treatments";
+import { CheckIcon } from "../Icons";
 import type { Treatment } from "../types";
 
+const TONES = ["rose", "lilac", "rose-light"];
 
 type Selection = { treatmentId: number | null; withLaminado: boolean };
 
@@ -32,11 +34,15 @@ export default function TreatmentPicker({
     selected !== null && selected.slug !== LAMINADO_SLUG && laminadoAvailable;
 
   return (
-    <fieldset className="options">
+    <fieldset className="options treatment-list">
       <legend>Elegí tu tratamiento</legend>
-      {treatments.map((t) => (
-        <label key={t.id} className="option">
+      {treatments.map((t, index) => (
+        <label
+          key={t.id}
+          className={`treatment-card treatment-card-${TONES[index % TONES.length]}`}
+        >
           <input
+            className="sr-only"
             type="radio"
             name="treatment"
             checked={t.id === selectedId}
@@ -44,20 +50,23 @@ export default function TreatmentPicker({
               onChange({ treatmentId: t.id, withLaminado: false })
             }
           />
-          <span>
+          <span className="treatment-card-body">
             <strong>{t.name}</strong>
             {t.description && <small>{t.description}</small>}
-            <small>
+            <small className="treatment-card-meta">
               {formatDuration(t.durationMin)}
               {showPrices &&
                 t.priceArs !== null &&
                 ` · ${formatPrice(t.priceArs)}`}
             </small>
           </span>
+          <span className="treatment-card-check">
+            <CheckIcon />
+          </span>
         </label>
       ))}
       {canAddLaminado && (
-        <label className="option option-extra">
+        <label className="treatment-extra">
           <input
             type="checkbox"
             checked={withLaminado}

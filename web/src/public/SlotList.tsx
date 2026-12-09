@@ -15,19 +15,19 @@ export default function SlotList({
   onSelect,
 }: Props) {
   return (
-    <section>
+    <section className="slot-list">
       <h2>Elegí el horario</h2>
       {loading && <p>Buscando horarios…</p>}
       {!loading && slots.length === 0 && (
         <p>No quedan horarios ese día. Probá con otro.</p>
       )}
       {!loading && slots.length > 0 && (
-        <div className="chips chips-wrap">
+        <div className="slots">
           {slots.map((slot) => (
             <button
               key={slot.startsAt}
               type="button"
-              className="chip"
+              className="slot"
               aria-pressed={slot.startsAt === selected}
               onClick={() => onSelect(slot.startsAt)}
             >

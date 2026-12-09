@@ -41,7 +41,7 @@ export default function ClientForm({ submitting, error, onSubmit }: Props) {
   const message = validationError ?? error;
 
   return (
-    <form className="form" onSubmit={handleSubmit} noValidate>
+    <form className="form client-panel" onSubmit={handleSubmit} noValidate>
       <h2>Tus datos</h2>
       <label>
         Nombre
