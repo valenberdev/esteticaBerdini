@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router";
+import { BlockIcon, CalendarIcon, SettingsIcon } from "../Icons";
 import { signOut } from "./auth";
 
 export default function AdminLayout() {
@@ -12,20 +13,39 @@ export default function AdminLayout() {
   return (
     <div className="admin">
       <header className="admin-header">
-        <nav className="admin-nav">
-          <NavLink to="/admin" end>
-            Agenda
-          </NavLink>
-          <NavLink to="/admin/bloqueos">Bloqueos</NavLink>
-          <NavLink to="/admin/configuracion">Configuración</NavLink>
-        </nav>
-        <button className="link-button" type="button" onClick={handleSignOut}>
+        <button
+          className="link-button admin-signout"
+          type="button"
+          onClick={handleSignOut}
+        >
           Salir
         </button>
       </header>
       <main className="page">
         <Outlet />
       </main>
+      <nav className="admin-nav">
+        <div className="admin-nav-inner">
+          <NavLink className="admin-tab" to="/admin" end>
+            <span className="admin-tab-icon admin-tab-icon-rose">
+              <CalendarIcon />
+            </span>
+            <span>Agenda</span>
+          </NavLink>
+          <NavLink className="admin-tab" to="/admin/bloqueos">
+            <span className="admin-tab-icon admin-tab-icon-lilac">
+              <BlockIcon />
+            </span>
+            <span>Bloqueos</span>
+          </NavLink>
+          <NavLink className="admin-tab" to="/admin/configuracion">
+            <span className="admin-tab-icon admin-tab-icon-rose-light">
+              <SettingsIcon />
+            </span>
+            <span>Configuración</span>
+          </NavLink>
+        </div>
+      </nav>
     </div>
   );
 }

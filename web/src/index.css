@@ -68,7 +68,8 @@ a {
 }
 
 .admin .page {
-  padding-top: 24px;
+  padding-top: 8px;
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
 
 h1,
@@ -546,28 +547,88 @@ fieldset.options legend {
 
 .admin-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  padding-top: max(12px, env(safe-area-inset-top));
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  justify-content: flex-end;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 0
+    calc(8px + env(safe-area-inset-left));
+}
+
+.admin-signout {
+  padding: 0 12px;
+  font-size: 0.875rem;
 }
 
 .admin-nav {
-  display: flex;
-  gap: 16px;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  padding: 8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))
+    calc(12px + env(safe-area-inset-left));
+  border-radius: 24px 24px 0 0;
+  background: var(--color-surface);
+  box-shadow: 0 -4px 20px rgba(123, 74, 94, 0.1);
 }
 
-.admin-nav a {
+.admin-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.admin-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 0;
+  border-radius: var(--radius);
   color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.admin-nav a.active {
+.admin-tab-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 36px;
+  border-radius: 12px;
   color: var(--color-primary);
-  font-weight: 700;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.admin-tab-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.admin-tab-icon-rose {
+  background: var(--color-rose);
+}
+
+.admin-tab-icon-lilac {
+  background: var(--color-lilac);
+}
+
+.admin-tab-icon-rose-light {
+  background: var(--color-rose-light);
+}
+
+.admin-tab.active {
+  color: var(--color-primary);
+}
+
+.admin-tab.active .admin-tab-icon {
+  background: var(--color-primary);
+  color: #ffffff;
 }
 
 .link-button {

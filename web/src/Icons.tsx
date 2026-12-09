@@ -48,3 +48,29 @@ export function CheckIcon() {
     </Icon>
   );
 }
+
+export function CalendarIcon() {
+  return (
+    <Icon>
+      <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
+      <path d="M8 2.5v4M16 2.5v4M3 10h18" />
+    </Icon>
+  );
+}
+
+export function BlockIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M5.6 5.6l12.8 12.8" />
+    </Icon>
+  );
+}
+
+export function SettingsIcon() {
+  return (
+    <Icon>
+      <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1.5 14h5M9.5 8h5M17.5 16h5" />
+    </Icon>
+  );
+}
