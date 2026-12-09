@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import { CheckIcon } from "../Icons";
 import { formatTurno } from "../lib/dates";
 import { bookingErrorMessage } from "../lib/errors";
 import { treatmentLabel } from "../lib/treatments";
@@ -67,49 +68,71 @@ export default function ManageBookingPage() {
   if (state === "not-found" || !booking) {
     return (
       <main className="page">
-        <h1>No encontramos este turno</h1>
-        <p>Revisá que el link esté completo.</p>
-        <Link to="/reservar">Sacar un turno</Link>
+        <div className="confirmation-hero">
+          <h1>No encontramos este turno</h1>
+          <p>Revisá que el link esté completo.</p>
+        </div>
+        <div className="actions">
+          <Link className="button" to="/reservar">
+            Sacar un turno
+          </Link>
+        </div>
       </main>
     );
   }
 
   return (
     <main className="page">
-      <h1>Tu turno</h1>
-      <p className="summary">
-        {treatmentLabel(booking.treatmentName, booking.includesLaminado)} ·{" "}
-        {formatTurno(booking.startsAt)}
-      </p>
+      <div className="confirmation-hero">
+        {booking.status === "confirmed" && (
+          <span className="success-badge">
+            <CheckIcon />
+          </span>
+        )}
+        <h1>Tu turno</h1>
+      </div>
 
-      {justCancelled && <p>Tu turno fue cancelado.</p>}
+      <div className="card summary-card">
+        <p className="summary">
+          {treatmentLabel(booking.treatmentName, booking.includesLaminado)} ·{" "}
+          {formatTurno(booking.startsAt)}
+        </p>
 
-      {booking.status === "cancelled" && !justCancelled && (
-        <p>Este turno está cancelado.</p>
-      )}
+        {justCancelled && <p>Tu turno fue cancelado.</p>}
+
+        {booking.status === "cancelled" && !justCancelled && (
+          <p>Este turno está cancelado.</p>
+        )}
+
+        {booking.status === "confirmed" && !booking.canCancel && (
+          <p className="note">
+            Ya no se puede cancelar desde acá: escribile a Andrea por WhatsApp.
+          </p>
+        )}
+      </div>
 
       {booking.status === "cancelled" && (
-        <Link to="/reservar">Sacar otro turno</Link>
-      )}
-
-      {booking.status === "confirmed" && !booking.canCancel && (
-        <p className="note">
-          Ya no se puede cancelar desde acá: escribile a Andrea por WhatsApp.
-        </p>
+        <div className="actions">
+          <Link className="button" to="/reservar">
+            Sacar otro turno
+          </Link>
+        </div>
       )}
 
       {booking.status === "confirmed" && booking.canCancel && !confirming && (
-        <button
-          className="button button-secondary"
-          type="button"
-          onClick={() => setConfirming(true)}
-        >
-          Cancelar turno
-        </button>
+        <div className="actions">
+          <button
+            className="button button-secondary"
+            type="button"
+            onClick={() => setConfirming(true)}
+          >
+            Cancelar turno
+          </button>
+        </div>
       )}
 
       {confirming && (
-        <div className="confirm">
+        <div className="card confirm">
           <p>¿Seguro que querés cancelarlo?</p>
           <button
             className="button"
