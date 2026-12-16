@@ -2,6 +2,14 @@
 
 ![ci](https://github.com/valenberdev/esteticaBerdini/actions/workflows/ci.yml/badge.svg)
 
+> **English summary:** Booking system for a beauty clinic that kept its schedule in a paper planner. Clients book without creating an account and manage their appointment from a personal link; the owner gets an installable PWA with her calendar, push reminders and pre-written WhatsApp messages.
+>
+> - **No overlapping appointments:** a PostgreSQL exclusion constraint covers each appointment plus the break after it, even with two simultaneous bookings.
+> - **Business rules in the database:** SQL functions and Row Level Security, so the frontend can't bypass them.
+> - **261 automated tests** (pgTAP, Vitest, Deno), run by GitHub Actions on every push to `main`.
+>
+> Built with React, TypeScript, Supabase and Cloudflare Pages. The full documentation below is in Spanish.
+
 PWA de reserva de turnos para una clínica estética. Las clientas reservan sin crear cuenta; la dueña gestiona su agenda desde el iPhone, recibe recordatorios push y avisa cambios a sus clientas por WhatsApp.
 
 ## Funcionalidades
